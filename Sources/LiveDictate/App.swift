@@ -32,6 +32,9 @@ enum Entry {
         case .invalid(let arg):
             FileHandle.standardError.write(Data("live-dictate: unknown command or option \(arg)\n\(LaunchArguments.usage)\n".utf8))
             exit(2)
+        case .screenshots(let dir):
+            // The README pictures (scripts/screenshots.sh): offscreen, nothing shown, then exit.
+            exit(Screenshots.run(outDir: dir))
         case .app:
             break
         }

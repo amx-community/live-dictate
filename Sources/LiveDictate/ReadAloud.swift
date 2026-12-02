@@ -135,8 +135,28 @@ final class ReadAloudModel: ObservableObject {
     /// The Save being written now (set and cleared on its background thread).
     private let saving = SaveSlot()
 
-    init() {
-        SampleSpool.removeLeftovers()  // a run's audio left by a copy of the app that was killed
+    /// `cleanLeftovers: false` for the README screenshots: the temporary folder is
+    /// shared with a running copy of the app, whose audio must not be removed.
+    init(cleanLeftovers: Bool = true) {
+        if cleanLeftovers { SampleSpool.removeLeftovers() }  // a run's audio left by a copy of the app that was killed
+    }
+
+    /// The README screenshots only (`Screenshots`): a document open and a run in
+    /// progress, without a model or audio. Never called by the app.
+    func stageForScreenshot(text: String, documentName: String, markdown: Bool, pieces: [String],
+                            synthesized: Int, played: Int, wall: Double, speech: Double) {
+        self.text = text
+        self.documentName = documentName
+        self.markdown = markdown
+        self.pieces = pieces
+        scheduledPieces = Array(0..<synthesized)
+        self.synthesized = synthesized
+        self.played = played
+        synthesisWall = wall
+        synthesisSpeech = speech
+        audioSeconds = speech
+        loadTimes = LoadTimes(load: 0.68, session: 0.71)
+        phase = .speaking
     }
 
     // MARK: text

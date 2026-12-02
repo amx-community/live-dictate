@@ -25,6 +25,49 @@ one session:
 Paced like a live microphone, the text trails speech by the chunk size plus about 30–45 ms with
 GigaAM-v4 (delta lag p50 46 ms with Multilingual-v2).
 
+## Features
+
+Screenshots of the English interface, drawn offscreen from the app's own views with invented
+content (`scripts/screenshots.sh`); the Russian interface: [docs/screenshots-ru.md](docs/screenshots-ru.md).
+
+**Menu-bar app.** The status, the model and the hotkey at a glance; the icon turns red while the microphone records.
+
+<p><img src="docs/images/menu-idle-en.png" width="296" alt="Menu while idle"> <img src="docs/images/menu-recording-en.png" width="296" alt="Menu while recording"></p>
+
+**Dictation settings.** Model, CPU or GPU, how much live typing lags (or **No streaming**: the whole phrase recognized when you finish), the end-of-phrase pause, output style and hotwords.
+
+<p><img src="docs/images/settings-recognition-en.png" width="540" alt="Settings, Recognition"></p>
+
+**Models.** Download, use and delete each model; sizes and licenses shown, every download checked by size and SHA-256.
+
+<p><img src="docs/images/settings-models-en.png" width="540" alt="Settings, Models"></p>
+
+**First launch.** Microphone, Accessibility and one model: everything dictation needs, on one screen.
+
+<p><img src="docs/images/permissions-en.png" width="560" alt="Permissions window"></p>
+
+**Transcribe a File.** Any audio file to text, with full context; with **Speakers** on it also says who said what.
+
+<p><img src="docs/images/transcribe-file-en.png" width="760" alt="Transcribe a File with speakers"></p>
+
+**Read Aloud.** Russian speech from text or a document (Markdown read as structure, code skipped), two voices, saved as M4A or WAV.
+
+<p><img src="docs/images/read-aloud-en.png" width="840" alt="Read Aloud window"></p>
+
+**My Recordings.** Optionally keep each dictation's audio and what was typed; re-transcribe it with another model or mode.
+
+<p><img src="docs/images/recordings-en.png" width="860" alt="My Recordings window"></p>
+
+**Command line.** The same engines from Terminal: `say` (say(1)-compatible, to the speakers or a file) and `asr` (with `--speakers`). Illustrative output.
+
+<p><img src="docs/images/cli-en.png" width="860" alt="Terminal with say and asr"></p>
+
+<details><summary>The other Settings panes</summary>
+
+<p><img src="docs/images/settings-general-en.png" width="540" alt="Settings, General"> <img src="docs/images/settings-speakers-en.png" width="540" alt="Settings, Speakers"> <img src="docs/images/settings-fixes-en.png" width="540" alt="Settings, Corrections"> <img src="docs/images/settings-recordings-en.png" width="540" alt="Settings, Recordings"></p>
+
+</details>
+
 ## Requirements
 
 - Apple Silicon Mac (arm64), macOS 14 or later.

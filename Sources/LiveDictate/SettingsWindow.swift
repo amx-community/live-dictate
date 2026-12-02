@@ -512,7 +512,8 @@ struct RecordingsSettings: View {
         SettingsForm {
             Section {
                 Toggle(L10n.tr("settings.recordings.keep"), isOn: $settings.keepRecordings)
-                Text(L10n.tr("settings.recordings.note", RecordingStore.defaultDirectory.path))
+                Text(L10n.tr("settings.recordings.note",
+                             (RecordingStore.defaultDirectory.path as NSString).abbreviatingWithTildeInPath))
                     .font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)

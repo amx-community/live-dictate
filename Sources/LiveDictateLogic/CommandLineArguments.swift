@@ -402,6 +402,9 @@ public enum LaunchArguments {
         case command(String, [String])
         case help
         case invalid(String)
+        /// Hidden, for the README: `--screenshots <dir>` renders the windows
+        /// offscreen with synthetic content into `<dir>` (scripts/screenshots.sh).
+        case screenshots(String)
     }
 
     public static let commands = ["say", "tts", "asr"]
@@ -418,6 +421,9 @@ public enum LaunchArguments {
         guard let first = args.first else { return .app }
         if commands.contains(first) { return .command(first, Array(args.dropFirst())) }
         if ["help", "-h", "--help"].contains(first) { return .help }
+        if first == "--screenshots" {
+            return args.count == 2 && !args[1].isEmpty ? .screenshots(args[1]) : .invalid(first)
+        }
         // --l10n-switch is a modifier of the hidden --l10n-check, nothing alone.
         let check = args.contains("--l10n-check")
         var i = 0

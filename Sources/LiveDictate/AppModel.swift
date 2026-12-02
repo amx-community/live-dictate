@@ -1,3 +1,4 @@
+import AVFoundation
 import AppKit
 import Combine
 import LiveDictateCore
@@ -85,13 +86,13 @@ final class AppModel: ObservableObject {
     /// A Delete that failed, per model id (the file system's message), until the next try.
     @Published private(set) var deleteFailures: [String: String] = [:]
 
-    let settings = AppSettings()
+    let settings: AppSettings
     let controller: DictationController
     /// Kept recordings (Settings › Recordings) and the "My Recordings" window's state.
     let recordings: RecordingStore
     let library: RecordingLibrary
     /// "Read aloud": its text, synthesis queue and playback.
-    let readAloud = ReadAloudModel()
+    let readAloud: ReadAloudModel
     private let hotkeys: HotkeyMonitor
     private var downloader: ModelPackageDownloader?
     private var cancellables = Set<AnyCancellable>()
@@ -102,8 +103,14 @@ final class AppModel: ObservableObject {
     private var quitting = false
     let vadPath = BundledResources.vadPath()
 
-    init() {
-        let store = RecordingStore()
+    /// The app passes nothing. The README screenshots (`Screenshots`) pass settings
+    /// in their own defaults domain, a store of invented recordings and a Read
+    /// Aloud model that leaves the temporary folder alone; `launch()` is never
+    /// called for them, so no hotkey tap, timer or model load starts.
+    init(settings: AppSettings = AppSettings(), store: RecordingStore = RecordingStore(),
+         readAloud: ReadAloudModel = ReadAloudModel()) {
+        self.settings = settings
+        self.readAloud = readAloud
         store.log = { log("recordings: \($0)") }
         recordings = store
         let keeper = RecordingKeeper(store: store)
@@ -589,6 +596,23 @@ final class AppModel: ObservableObject {
             log("quit: still in use after \(timeout) s: \(AudioCppHandles.shared.liveKinds.joined(separator: ", ")); leaving without static destructors")
             AudioCppLibrary.exitSafely(0)  // count > 0: fflush + _exit
         }
+    }
+
+    /// The README screenshots only (`Screenshots`): shows a state without
+    /// loading, downloading or asking anything. Never called by the app.
+    func stageForScreenshot(status: AppStatus, microphone: AVAuthorizationStatus = .authorized,
+                            accessibility: Bool = true, installed: Set<String>, diarizationInstalled: Bool,
+                            speechInstalled: Bool, download: DownloadState? = nil, loadTimes: LoadTimes? = nil) {
+        self.status = status
+        self.microphone = microphone
+        self.accessibility = accessibility
+        hotkeyActive = true
+        self.installed = installed
+        self.diarizationInstalled = diarizationInstalled
+        self.speechInstalled = speechInstalled
+        self.download = download
+        self.loadTimes = loadTimes
+        lastError = nil
     }
 
     /// Clears the error; from the error state, retries loading the selected model.

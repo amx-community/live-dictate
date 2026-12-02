@@ -157,5 +157,8 @@ import Testing
         #expect(LaunchArguments.classify(["--l10n-check", "-AppleLanguages", "(ru)", "--l10n-switch"]) == .app)
         #expect(LaunchArguments.classify(["-AppleLanguages", "(ru)", "extra"]) == .invalid("extra"))
         #expect(LaunchArguments.classify(["--l10n-switch"]) == .invalid("--l10n-switch"), "only with --l10n-check")
+        #expect(LaunchArguments.classify(["--screenshots", "docs/images"]) == .screenshots("docs/images"))
+        #expect(LaunchArguments.classify(["--screenshots"]) == .invalid("--screenshots"), "needs the folder")
+        #expect(LaunchArguments.classify(["--screenshots", "a", "b"]) == .invalid("--screenshots"))
     }
 }

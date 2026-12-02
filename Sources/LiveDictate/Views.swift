@@ -204,9 +204,16 @@ struct OnboardingView: View {
 struct DropZoneView: View {
     @ObservedObject var app: AppModel
     @ObservedObject var settings: AppSettings
-    @State private var state: Phase = .idle
+    @State private var state: Phase
     @State private var targeted = false
     @State private var showWords = false
+
+    /// `initial`: `.idle` in the app; a finished transcription for the README screenshots.
+    init(app: AppModel, settings: AppSettings, initial: Phase = .idle) {
+        self.app = app
+        self.settings = settings
+        _state = State(initialValue: initial)
+    }
 
     enum Phase {
         case idle
