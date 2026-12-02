@@ -1,0 +1,2 @@
+/* Localized Info.plist values (build.sh copies this into Contents/Resources/en.lproj). */
+"NSMicrophoneUsageDescription" = "Live Dictate transcribes microphone speech locally on this Mac. Audio never leaves the computer.";

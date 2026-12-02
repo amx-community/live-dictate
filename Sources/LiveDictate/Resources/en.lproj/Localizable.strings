@@ -1,0 +1,301 @@
+/* Live Dictate — English UI strings. Every key here must also be in ru.lproj
+   (LocalizationTests in Tests/LiveDictateCoreTests/ModelStoreAndLocalizationTests.swift
+   check both ways, and
+   that the format specifiers match). "Live Dictate" and model names stay as
+   they are in every language. */
+
+/* Status (first line of the menu) */
+"status.modelMissing" = "%@ is not downloaded";
+"status.loading" = "Loading model…";
+"status.ready" = "Ready";
+"status.recording" = "Recording";
+"status.error" = "Error: %@";
+
+/* Menu */
+"missing.hint" = "Download it in Settings › Models, or pick another model in Settings › Recognition.";
+"menu.loadInfo" = "model %.2f s · session %.2f s";
+"menu.model" = "Model: %@";
+"menu.hotkey" = "Hotkey: %@ (%@)";
+"menu.mode.toggle" = "toggle";
+"menu.mode.hold" = "hold to talk";
+"menu.hotkeyInactive" = "Hotkey inactive — grant Accessibility";
+"menu.start" = "Start Dictation";
+"menu.stop" = "Stop Dictation";
+"menu.openModels" = "Open Settings › Models…";
+"menu.retry" = "Retry";
+"menu.downloading" = "Downloading %@… %ld%%";
+"menu.cancelDownload" = "Cancel Download";
+"menu.lastError" = "Last error: %@";
+"menu.clearError" = "Clear Error";
+"menu.transcribeFile" = "Transcribe a File…";
+"menu.settings" = "Settings…";
+"menu.permissions" = "Permissions…";
+"menu.quit" = "Quit Live Dictate";
+
+/* Window titles */
+"window.welcome" = "Live Dictate — Permissions";
+"window.dropZone" = "Transcribe a File";
+
+/* Permissions window (startup screen) */
+"welcome.intro" = "Streaming dictation that runs on this Mac (GigaAM through audio.cpp, Metal). Nothing leaves the computer except the model download. To start, allow the microphone and Accessibility, and download one model.";
+"welcome.mic.title" = "Microphone";
+"welcome.mic.granted" = "Allowed.";
+"welcome.mic.notDetermined" = "Not asked yet.";
+"welcome.mic.denied" = "Denied — turn on Live Dictate in System Settings › Privacy & Security › Microphone.";
+"welcome.mic.unknown" = "Unknown state.";
+"welcome.allow" = "Allow…";
+"welcome.openSettings" = "Open System Settings";
+"welcome.ax.title" = "Accessibility";
+"welcome.ax.granted" = "Allowed: the hotkey works and text is typed into the active app.";
+"welcome.ax.needed" = "Needed for the global hotkey and to type text. Add Live Dictate, then turn it on.";
+"welcome.prompt" = "Ask…";
+"welcome.model.title" = "Recognition model";
+"welcome.model.installed" = "Downloaded: %@.";
+"welcome.model.needed" = "One model is enough to start: %@ — Russian and English, fast. It is downloaded once and checked by size and SHA-256.";
+"welcome.model.download" = "Download %@ (%ld MB)";
+"welcome.model.downloading" = "Downloading %@… %ld%%";
+"welcome.otherModels" = "Other models — Settings › Models";
+"welcome.done" = "Done";
+
+/* Models (descriptions are looked up as model.<catalog id>.description) */
+"model.gigaam-v4.description" = "Russian and English. Fast.";
+"model.gigaam-multilingual-v2.description" = "21 languages, Russian and English among them. About 2× slower.";
+"model.nemotron-3-diarization.description" = "Who spoke when, for Speakers in Transcribe a File: up to 8 voices, any language.";
+"model.size" = "%ld MB";
+"model.inUse" = "In use";
+"model.selected" = "Selected";
+"model.download" = "Download";
+"model.cancel" = "Cancel";
+"model.use" = "Use";
+"model.state.installed" = "Downloaded.";
+"model.state.notInstalled" = "Not downloaded.";
+"model.state.partial" = "Not downloaded (%ld%% so far; the download resumes).";
+"model.state.downloading" = "Downloading… %ld%%";
+"model.state.failed" = "Download failed: %@. Click Download to try again.";
+"model.state.deleteFailed" = "Could not delete: %@";
+"model.diar.installed" = "Speaker model: downloaded (%ld MB).";
+"model.diar.notInstalled" = "Speaker model: not downloaded (%ld MB).";
+
+/* Download errors (shown after "Download failed: ") */
+"download.http" = "HTTP %ld";
+"download.size" = "got %lld bytes, expected %lld";
+"download.hash" = "the SHA-256 checksum does not match";
+"download.cancelled" = "cancelled";
+
+/* Settings */
+"settings.tab.general" = "General";
+"settings.tab.recognition" = "Recognition";
+"settings.tab.models" = "Models";
+"settings.tab.speakers" = "Speakers";
+"settings.tab.corrections" = "Corrections";
+"settings.tab.recordings" = "Recordings";
+"settings.hotkey" = "Hotkey";
+"settings.key" = "Key";
+"settings.mode" = "Mode";
+"settings.mode.toggle" = "Toggle (press to start, press to stop)";
+"settings.mode.hold" = "Hold to talk";
+"settings.typing" = "Typing";
+"settings.model" = "Model";
+"settings.model.notDownloaded" = "%@ (not downloaded)";
+"settings.model.missing" = "This model is not downloaded. Download it in Settings › Models.";
+"settings.models.open" = "Go to Models";
+"settings.models.note" = "Each model is downloaded once into %@ and checked by size and SHA-256; a stopped download resumes where it stopped.";
+"settings.models.oneAtATime" = "One download at a time: wait for the current one.";
+"settings.models.delete.button" = "Delete…";
+"settings.models.delete" = "Delete";
+"settings.models.delete.confirm" = "Delete %@?";
+"settings.models.delete.file" = "The file (%ld MB) is removed from this Mac; you can download it again.";
+"settings.models.delete.part" = "The partly downloaded file is removed; a new download starts from the beginning.";
+"settings.models.delete.inUse" = "Dictation uses this model: it stops working until you download it again or pick another model in Recognition.";
+"settings.models.delete.speakersOff" = "Speakers in Transcribe a File is switched off.";
+"settings.models.delete.blocked.downloading" = "It is downloading: cancel the download first.";
+"settings.models.delete.blocked.dictating" = "Stop the dictation first.";
+"settings.models.delete.blocked.retranscribing" = "A recording is being re-transcribed with it: wait or cancel.";
+"settings.language" = "Speech language";
+"settings.language.auto" = "Automatic";
+"settings.chunk" = "Live typing";
+"settings.ms" = "%ld ms";
+"settings.pause.off" = "End-of-phrase pause: off";
+"settings.pause.ms" = "End-of-phrase pause: %ld ms";
+"settings.vadMissing" = "Silero VAD weights are missing from the app: end-of-phrase detection is off.";
+"settings.output" = "Output";
+"settings.output.e2e" = "e2e — punctuation and capitals";
+"settings.output.raw" = "raw — lowercase, no punctuation";
+"settings.space" = "Space between consecutive dictations into the same app";
+"settings.fixPhrases" = "Fix each phrase when you pause (offline re-check)";
+"settings.fixPhrases.note" = "When a phrase ends (the end-of-phrase pause set under Recognition, or the end of the dictation), its audio is recognized again with full context and the phrase is corrected in place with Delete and retyping. Skipped if you typed or clicked since the phrase began, switched apps, or the fix would take more than %ld deletions.";
+"settings.fixPhrases.pauseOff" = "The end-of-phrase pause is off: only the end of the dictation is re-checked.";
+"settings.speakers.toggle" = "Speakers (who said what) in Transcribe a File";
+"settings.speakers.note" = "After a file is transcribed, Nemotron 3 Diarization finds who spoke when (up to 8 voices) and the text is shown as replicas “A: …”, “B: …”. The model is downloaded the first time this is switched on. When two people talk at once, the words go to one of them.";
+"settings.speakers.model" = "Speaker model: %@, %ld MB";
+"settings.hotwords" = "Hotwords";
+"settings.hotwords.placeholder" = "Kubernetes, PostgreSQL, Gemma";
+"settings.hotwords.note" = "Comma-separated words or phrases the recognizer should favor. Applied from the next dictation.";
+"settings.interface" = "Interface";
+"settings.appLanguage" = "Language";
+"settings.appLanguage.system" = "System";
+"settings.appLanguage.note" = "Applies immediately. Only what macOS shows itself, such as the microphone prompt and the Open panel, switches after Live Dictate is relaunched.";
+
+/* Hotkeys (F1–F19 are shown as they are) */
+"hotkey.rightOption" = "Right Option (⌥) tap";
+"hotkey.rightCommand" = "Right Command (⌘) tap";
+
+/* Transcribe a File */
+"drop.prompt" = "Drop an audio file (wav, m4a, mp3, aiff, flac)";
+"drop.choose" = "Choose…";
+"drop.idle" = "Offline: %@ with full context, segments with timestamps.";
+"drop.working" = "Transcribing %@…";
+"drop.stats" = "%@ — %.1f s of audio in %.1f s (RTF %.3f)";
+"drop.words" = "Words";
+"drop.copy" = "Copy";
+"drop.notReady" = "The model is not ready (%@).";
+"drop.failed" = "%@: %@";
+"drop.speakers" = "Speakers (who said what)";
+"drop.speakersNotReady" = "The speaker model is not downloaded yet. Wait for the download or switch Speakers off.";
+"drop.findingSpeakers" = "Finding speakers in %@…";
+"drop.speakersStats" = "%ld speakers, found in %.1f s";
+"drop.oneVoice" = "One voice found: the text is shown without speaker labels.";
+"drop.speakersFailed" = "Speakers could not be found: %@";
+"drop.idleSpeakers" = "Offline: %@ with full context, then who spoke when; replicas with timestamps.";
+
+/* Errors */
+"error.modelNotLoaded" = "The model is not loaded yet.";
+"error.micNotGranted" = "Microphone access is not allowed.";
+"error.axNotGranted" = "Accessibility is not allowed: text cannot be typed.";
+"error.micStopped" = "The microphone stopped: %@";
+"error.mic" = "Microphone: %@";
+"error.applySettings" = "Could not apply the settings: %@";
+"error.load" = "Could not load the model: %@";
+"error.engine" = "Recognition failed: %@";
+"error.divergence" = "The final transcript differed from the typed text (%@).";
+"error.noAudio" = "There is no audio in the file.";
+
+/* My Recordings */
+"menu.recordings" = "My Recordings…";
+"window.recordings" = "My Recordings";
+"settings.recordings.keep" = "Keep recordings (last 100)";
+"settings.recordings.note" = "Each dictation's audio and what the app did with it stay on this Mac only, in %@ (readable by you alone). The oldest is deleted when there are more than 100. Turning this off stops new recordings; the existing ones stay until you delete them.";
+"settings.recordings.open" = "Open My Recordings";
+"settings.recordings.deleteAll" = "Delete All Recordings…";
+"settings.recordings.deleteAll.confirm" = "Delete all kept recordings? This cannot be undone.";
+"recordings.off" = "Recordings are off: new dictations are not kept. Turn them on in Settings › Recordings.";
+"recordings.openSettings" = "Open Settings";
+"recordings.empty" = "No recordings yet.";
+"recordings.noSelection" = "Select a recording.";
+"recordings.column.date" = "Date";
+"recordings.column.duration" = "Length";
+"recordings.column.model" = "Model";
+"recordings.column.app" = "App";
+"recordings.column.text" = "Text";
+"recordings.seconds" = "%.1f s";
+"recordings.info" = "%@ · %.1f s · %@";
+"recordings.pause" = "pause %ld ms";
+"recordings.pauseOff" = "no pause detection";
+"recordings.hotwords" = "hotwords: %@";
+"recordings.fixOn" = "phrase fix on";
+"recordings.fixOff" = "phrase fix off";
+"recordings.truncated" = "Only the first 30 minutes of this dictation were kept.";
+"recordings.saveAudio" = "Save Audio…";
+"recordings.showInFinder" = "Show in Finder";
+"recordings.delete" = "Delete";
+"recordings.delete.confirm" = "Delete this recording? This cannot be undone.";
+"recordings.cancel" = "Cancel";
+"recordings.copy" = "Copy";
+"recordings.noText" = "(no text)";
+"recordings.typed" = "Typed text";
+"recordings.retranscription" = "%@ · %@ · %@ (%.1f s)";
+"recordings.retranscribe.title" = "Re-transcribe";
+"recordings.retranscribe.model" = "Model";
+"recordings.retranscribe.mode" = "Mode";
+"recordings.retranscribe.run" = "Re-transcribe";
+"recordings.retranscribe.running" = "Re-transcribing with %@…";
+"recordings.retranscribe.busy" = "Another recording is being re-transcribed.";
+"recordings.retranscribe.failed" = "Re-transcription failed: %@";
+"recordings.mode.offline" = "Offline";
+"recordings.mode.stream" = "Streaming";
+"recordings.mode.offline.note" = "The whole recording with full context, as Transcribe a File does.";
+"recordings.mode.stream.note" = "Streams the recording again with its settings and replays the phrase fix if it was on.";
+"recordings.phrases" = "Phrases (%ld)";
+"recordings.phrase.header" = "#%ld  %.1f–%.1f s  %@";
+"recordings.phrase.stream" = "stream: %@";
+"recordings.phrase.offline" = "offline: %@";
+"recordings.fix.pending" = "re-check pending";
+"recordings.fix.applied" = "corrected";
+"recordings.fix.skipped" = "not corrected";
+"recordings.fix.notChecked" = "not re-checked";
+"recordings.fix.failed" = "re-check failed";
+
+/* Read aloud (GigaEdge TTS) */
+"menu.readAloud" = "Read Aloud…";
+"window.readAloud" = "Read Aloud";
+"model.gigaedge-tts.description" = "Russian speech for Read Aloud: a female and a male voice. The model is MIT; its two Russian dictionaries ('ё' and number agreement, from ai-sage/GigaEdge-Models) are CC BY-SA 4.0 and are downloaded with it.";
+"model.speech.notInstalled" = "Speech model: not downloaded (%ld MB with its dictionaries).";
+"settings.models.delete.blocked.speaking" = "Read Aloud is speaking with it: stop it first.";
+"speech.drop" = "Drop a text or document (txt, md, docx, rtf, odt), or type or paste below";
+"speech.document" = "From %@";
+"speech.open" = "Open…";
+"speech.placeholder" = "Text to read aloud (Russian)";
+"speech.speak" = "Read Aloud";
+"speech.stop" = "Stop";
+"speech.pause" = "Pause";
+"speech.resume" = "Resume";
+"speech.voice" = "Voice";
+"speech.voice.female" = "Female";
+"speech.voice.male" = "Male";
+"speech.voice.note" = "GigaEdge TTS's two built-in voices; the choice applies from the next Read Aloud.";
+"speech.saveM4A" = "Save M4A…";
+"speech.saveWAV" = "Save WAV…";
+"speech.defaultName" = "Read aloud";
+"speech.idle" = "GigaEdge TTS on this Mac (Metal): sentence by sentence, the first one plays while the rest are synthesized.";
+"speech.loading" = "Loading the speech model…";
+"speech.playing" = "Sentence %ld of %ld";
+"speech.paused" = "Paused at sentence %ld of %ld";
+"speech.waiting" = "Synthesizing sentence %ld of %ld…";
+"speech.synthesized" = "synthesized %ld of %ld";
+"speech.stopped" = "Stopped. What was synthesized can still be saved until the window is closed.";
+"speech.stats" = "Synthesis: %.1f s for %.1f s of speech (RTF %.3f)";
+"speech.saving" = "Saving…";
+"speech.saved" = "Saved: %@";
+"speech.saveFailed" = "Could not save: %@";
+"speech.error.nothing" = "There is nothing to read: the text has no words.";
+"speech.error.modelMissing" = "The speech model is not downloaded.";
+"speech.error.engine" = "Speech synthesis failed: %@";
+"speech.error.audio" = "Playback failed: %@";
+"speech.open.notUTF8" = "%@ is not UTF-8 text.";
+"speech.open.failed" = "Could not open %@: %@";
+"speech.finished.one" = "Done: %ld sentence.";
+"speech.finished.few" = "Done: %ld sentences.";
+"speech.finished.many" = "Done: %ld sentences.";
+"speech.skipped.one" = "Skipped %ld sentence the model refused: %@";
+"speech.skipped.few" = "Skipped %ld sentences the model refused: %@";
+"speech.skipped.many" = "Skipped %ld sentences the model refused: %@";
+"speech.open.unsupported" = "%@: unsupported file type. Open a .txt, .text, .md, .markdown, .docx, .rtf or .odt file.";
+"settings.models.delete.files.one" = "Its %ld file (%ld MB) is removed from this Mac; you can download it again.";
+"settings.models.delete.files.few" = "Its %ld files (%ld MB: the model and its dictionaries) are removed from this Mac; you can download them again.";
+"settings.models.delete.files.many" = "Its %ld files (%ld MB: the model and its dictionaries) are removed from this Mac; you can download them again.";
+"settings.models.delete.parts" = "Whatever is downloaded of it (the model, its dictionaries, partly downloaded files) is removed; a new download starts from the beginning.";
+"download.busy" = "another download of this model is running (Live Dictate or live-dictate say --download)";
+
+/* Another copy of the app at launch */
+"launch.other.title" = "Another copy of Live Dictate is running";
+"launch.other.message" = "It runs from %@. Quit it and start this one?";
+"launch.other.quit" = "Quit It and Continue";
+"launch.other.cancel" = "Cancel";
+"launch.other.stuck.title" = "The other copy did not quit";
+"launch.other.stuck.message" = "Live Dictate at %@ is still running. Quit it from its menu-bar icon, then start this copy again.";
+"speech.open.folder" = "%@ is a folder: drop or open a file.";
+"speech.markdown" = "Markdown";
+"speech.markdown.help" = "Read the text as Markdown: headings, lists and tables are spoken as such, code blocks are skipped, links are read by their text. On for .md files. The text box keeps the original.";
+
+/* Where dictation runs */
+"settings.backend" = "Dictation runs on";
+"settings.backend.cpu" = "CPU (recommended)";
+"settings.backend.metal" = "GPU (Metal)";
+"settings.backend.note" = "CPU: faster live text. GPU: takes load off the processor. Phrase fixes, Transcribe a File and Read Aloud use the GPU either way.";
+
+/* No streaming */
+"settings.chunk.whole" = "No streaming";
+"settings.chunk.whole.note" = "No streaming: the phrase is recognized as a whole when you finish dictating (release the key, or press it again). No live text, but no stray words from noise and better punctuation in long phrases. Choose it when you are not looking at the screen.";
+"status.recognizing" = "Recognizing…";
+"error.notTyped" = "Not typed (another app came to the front): %@";
+"error.utteranceTooLong" = "No-streaming dictation stopped at %ld minutes, its longest length. The text is being typed.";

@@ -1,0 +1,298 @@
+/* Live Dictate — Russian UI strings. Same keys as en.lproj (checked by
+   LocalizationTests in Tests/LiveDictateCoreTests/ModelStoreAndLocalizationTests.swift). */
+
+/* Status */
+"status.modelMissing" = "Модель %@ не скачана";
+"status.loading" = "Загрузка модели…";
+"status.ready" = "Готово к диктовке";
+"status.recording" = "Запись";
+"status.error" = "Ошибка: %@";
+
+/* Menu */
+"missing.hint" = "Скачайте её в Настройках › Модели или выберите другую модель в Настройках › Распознавание.";
+"menu.loadInfo" = "модель %.2f с · сессия %.2f с";
+"menu.model" = "Модель: %@";
+"menu.hotkey" = "Клавиша: %@ (%@)";
+"menu.mode.toggle" = "нажатие";
+"menu.mode.hold" = "удержание";
+"menu.hotkeyInactive" = "Клавиша не работает — нужен Универсальный доступ";
+"menu.start" = "Начать диктовку";
+"menu.stop" = "Остановить диктовку";
+"menu.openModels" = "Открыть Настройки › Модели…";
+"menu.retry" = "Повторить";
+"menu.downloading" = "Скачивается %@… %ld%%";
+"menu.cancelDownload" = "Отменить загрузку";
+"menu.lastError" = "Последняя ошибка: %@";
+"menu.clearError" = "Сбросить ошибку";
+"menu.transcribeFile" = "Расшифровать файл…";
+"menu.settings" = "Настройки…";
+"menu.permissions" = "Разрешения…";
+"menu.quit" = "Завершить Live Dictate";
+
+/* Window titles */
+"window.welcome" = "Live Dictate — разрешения";
+"window.dropZone" = "Расшифровка файла";
+
+/* Permissions window (startup screen) */
+"welcome.intro" = "Потоковая диктовка прямо на этом Mac (GigaAM через audio.cpp, Metal). Звук и текст не покидают компьютер — из интернета скачивается только модель. Чтобы начать, разрешите доступ к микрофону, включите Универсальный доступ и скачайте одну модель.";
+"welcome.mic.title" = "Микрофон";
+"welcome.mic.granted" = "Доступ разрешён.";
+"welcome.mic.notDetermined" = "Доступ ещё не запрашивался.";
+"welcome.mic.denied" = "Доступ запрещён — включите Live Dictate в Системных настройках › Конфиденциальность и безопасность › Микрофон.";
+"welcome.mic.unknown" = "Состояние неизвестно.";
+"welcome.allow" = "Разрешить…";
+"welcome.openSettings" = "Открыть Системные настройки";
+"welcome.ax.title" = "Универсальный доступ";
+"welcome.ax.granted" = "Включён: горячая клавиша работает, текст вводится в активное приложение.";
+"welcome.ax.needed" = "Нужен для горячей клавиши и ввода текста. Добавьте Live Dictate в список и включите.";
+"welcome.prompt" = "Запросить…";
+"welcome.model.title" = "Модель распознавания";
+"welcome.model.installed" = "Скачана: %@.";
+"welcome.model.needed" = "Для начала хватит одной модели: %@ — русский и английский, быстрая. Скачивается один раз и проверяется по размеру и SHA-256.";
+"welcome.model.download" = "Скачать %@ (%ld МБ)";
+"welcome.model.downloading" = "Скачивается %@… %ld%%";
+"welcome.otherModels" = "Другие модели — Настройки › Модели";
+"welcome.done" = "Готово";
+
+/* Models */
+"model.gigaam-v4.description" = "Русский и английский. Быстрая.";
+"model.gigaam-multilingual-v2.description" = "21 язык, в том числе русский и английский. Примерно вдвое медленнее.";
+"model.nemotron-3-diarization.description" = "Кто когда говорил — для «Говорящих» в «Расшифровать файл»: до 8 голосов, любой язык.";
+"model.size" = "%ld МБ";
+"model.inUse" = "Используется";
+"model.selected" = "Выбрана";
+"model.download" = "Скачать";
+"model.cancel" = "Отменить";
+"model.use" = "Использовать";
+"model.state.installed" = "Скачана.";
+"model.state.notInstalled" = "Не скачана.";
+"model.state.partial" = "Скачано %ld%% — загрузка продолжится с этого места.";
+"model.state.downloading" = "Скачивается… %ld%%";
+"model.state.failed" = "Не удалось скачать: %@. Нажмите «Скачать», чтобы повторить.";
+"model.state.deleteFailed" = "Не удалось удалить: %@";
+"model.diar.installed" = "Модель говорящих: скачана (%ld МБ).";
+"model.diar.notInstalled" = "Модель говорящих: не скачана (%ld МБ).";
+
+/* Download errors */
+"download.http" = "HTTP %ld";
+"download.size" = "получено %lld байт, ожидалось %lld";
+"download.hash" = "контрольная сумма SHA-256 не совпадает";
+"download.cancelled" = "отменено";
+
+/* Settings */
+"settings.tab.general" = "Основные";
+"settings.tab.recognition" = "Распознавание";
+"settings.tab.models" = "Модели";
+"settings.tab.speakers" = "Говорящие";
+"settings.tab.corrections" = "Исправления";
+"settings.tab.recordings" = "Записи";
+"settings.hotkey" = "Горячая клавиша";
+"settings.key" = "Клавиша";
+"settings.mode" = "Режим";
+"settings.mode.toggle" = "Переключение (нажать — начать, ещё раз — остановить)";
+"settings.mode.hold" = "Удерживать, пока говорите";
+"settings.typing" = "Набор текста";
+"settings.model" = "Модель";
+"settings.model.notDownloaded" = "%@ (не скачана)";
+"settings.model.missing" = "Эта модель не скачана. Скачайте её в Настройках › Модели.";
+"settings.models.open" = "Перейти к моделям";
+"settings.models.note" = "Каждая модель скачивается один раз в %@ и проверяется по размеру и SHA-256; прерванная загрузка продолжается с того же места.";
+"settings.models.oneAtATime" = "Одновременно идёт одна загрузка: дождитесь текущей.";
+"settings.models.delete.button" = "Удалить…";
+"settings.models.delete" = "Удалить";
+"settings.models.delete.confirm" = "Удалить %@?";
+"settings.models.delete.file" = "Файл (%ld МБ) будет удалён с этого Mac; его можно скачать снова.";
+"settings.models.delete.part" = "Недокачанный файл будет удалён; новая загрузка начнётся с начала.";
+"settings.models.delete.inUse" = "Диктовка использует эту модель: она перестанет работать, пока вы не скачаете модель снова или не выберете другую в разделе «Распознавание».";
+"settings.models.delete.speakersOff" = "«Говорящие» в «Расшифровать файл» будут выключены.";
+"settings.models.delete.blocked.downloading" = "Модель скачивается: сначала отмените загрузку.";
+"settings.models.delete.blocked.dictating" = "Сначала остановите диктовку.";
+"settings.models.delete.blocked.retranscribing" = "Ею сейчас перераспознаётся запись: дождитесь или отмените.";
+"settings.language" = "Язык речи";
+"settings.language.auto" = "Автоматически";
+"settings.chunk" = "Режим ввода";
+"settings.ms" = "%ld мс";
+"settings.pause.off" = "Пауза в конце фразы: выкл.";
+"settings.pause.ms" = "Пауза в конце фразы: %ld мс";
+"settings.vadMissing" = "В приложении нет весов Silero VAD: конец фразы не определяется.";
+"settings.output" = "Формат текста";
+"settings.output.e2e" = "e2e — пунктуация и заглавные буквы";
+"settings.output.raw" = "raw — строчными буквами, без пунктуации";
+"settings.space" = "Пробел между диктовками в одном приложении";
+"settings.fixPhrases" = "Исправлять фразу на паузе (повторное распознавание)";
+"settings.fixPhrases.note" = "Когда фраза заканчивается (пауза в конце фразы, заданная во вкладке «Распознавание», или конец диктовки), её звук распознаётся ещё раз с полным контекстом, и фраза исправляется на месте: удалением и повторным набором. Не выполняется, если с начала фразы вы печатали или щёлкали, переключились в другое приложение или исправление потребовало бы больше %ld удалений.";
+"settings.fixPhrases.pauseOff" = "Пауза в конце фразы выключена: перепроверяется только конец диктовки.";
+"settings.speakers.toggle" = "Говорящие (кто что сказал) в «Расшифровать файл»";
+"settings.speakers.note" = "После расшифровки файла Nemotron 3 Diarization определяет, кто когда говорил (до 8 голосов), и текст показывается репликами «A: …», «B: …». Модель скачивается при первом включении. Когда двое говорят одновременно, слова достаются одному из них.";
+"settings.speakers.model" = "Модель говорящих: %@, %ld МБ";
+"settings.hotwords" = "Подсказки";
+"settings.hotwords.placeholder" = "Kubernetes, PostgreSQL, Gemma";
+"settings.hotwords.note" = "Слова и фразы через запятую, которым распознавание будет отдавать предпочтение. Действуют со следующей диктовки.";
+"settings.interface" = "Интерфейс";
+"settings.appLanguage" = "Язык";
+"settings.appLanguage.system" = "Как в системе";
+"settings.appLanguage.note" = "Применяется сразу. Только то, что показывает сама macOS (запрос доступа к микрофону, окно выбора файла), сменит язык после перезапуска Live Dictate.";
+
+/* Hotkeys */
+"hotkey.rightOption" = "Правый Option (⌥), короткое нажатие";
+"hotkey.rightCommand" = "Правый Command (⌘), короткое нажатие";
+
+/* Transcribe a File */
+"drop.prompt" = "Перетащите сюда аудиофайл (wav, m4a, mp3, aiff, flac)";
+"drop.choose" = "Выбрать…";
+"drop.idle" = "Офлайн: %@ с полным контекстом, сегменты с метками времени.";
+"drop.working" = "Расшифровка %@…";
+"drop.stats" = "%@ — %.1f с аудио за %.1f с (RTF %.3f)";
+"drop.words" = "Слова";
+"drop.copy" = "Скопировать";
+"drop.notReady" = "Модель не готова (%@).";
+"drop.failed" = "%@: %@";
+"drop.speakers" = "Говорящие (кто что сказал)";
+"drop.speakersNotReady" = "Модель говорящих ещё не скачана. Дождитесь загрузки или выключите «Говорящие».";
+"drop.findingSpeakers" = "Поиск говорящих в %@…";
+"drop.speakersStats" = "говорящих: %ld, найдены за %.1f с";
+"drop.oneVoice" = "Найден один голос: текст показан без меток говорящих.";
+"drop.speakersFailed" = "Не удалось определить говорящих: %@";
+"drop.idleSpeakers" = "Офлайн: %@ с полным контекстом, затем кто когда говорил; реплики с метками времени.";
+
+/* Errors */
+"error.modelNotLoaded" = "Модель ещё не загружена.";
+"error.micNotGranted" = "Нет доступа к микрофону.";
+"error.axNotGranted" = "Нет Универсального доступа: текст не удастся ввести.";
+"error.micStopped" = "Микрофон остановился: %@";
+"error.mic" = "Микрофон: %@";
+"error.applySettings" = "Не удалось применить настройки: %@";
+"error.load" = "Не удалось загрузить модель: %@";
+"error.engine" = "Сбой распознавания: %@";
+"error.divergence" = "Итоговый текст разошёлся с напечатанным (%@).";
+"error.noAudio" = "В файле нет звука.";
+
+/* Мои записи */
+"menu.recordings" = "Мои записи…";
+"window.recordings" = "Мои записи";
+"settings.recordings.keep" = "Хранить записи (последние 100)";
+"settings.recordings.note" = "Звук каждой диктовки и то, что с ним сделало приложение, хранятся только на этом Mac, в %@ (доступно только вам). Когда записей больше 100, самая старая удаляется. Если выключить, новые записи не сохраняются; старые остаются, пока вы их не удалите.";
+"settings.recordings.open" = "Открыть «Мои записи»";
+"settings.recordings.deleteAll" = "Удалить все записи…";
+"settings.recordings.deleteAll.confirm" = "Удалить все сохранённые записи? Это нельзя отменить.";
+"recordings.off" = "Записи выключены: новые диктовки не сохраняются. Включите их в Настройках › Записи.";
+"recordings.openSettings" = "Открыть настройки";
+"recordings.empty" = "Записей пока нет.";
+"recordings.noSelection" = "Выберите запись.";
+"recordings.column.date" = "Дата";
+"recordings.column.duration" = "Длина";
+"recordings.column.model" = "Модель";
+"recordings.column.app" = "Приложение";
+"recordings.column.text" = "Текст";
+"recordings.seconds" = "%.1f с";
+"recordings.info" = "%@ · %.1f с · %@";
+"recordings.pause" = "пауза %ld мс";
+"recordings.pauseOff" = "без определения пауз";
+"recordings.hotwords" = "слова-подсказки: %@";
+"recordings.fixOn" = "исправление фраз вкл.";
+"recordings.fixOff" = "исправление фраз выкл.";
+"recordings.truncated" = "От этой диктовки сохранены только первые 30 минут.";
+"recordings.saveAudio" = "Сохранить звук…";
+"recordings.showInFinder" = "Показать в Finder";
+"recordings.delete" = "Удалить";
+"recordings.delete.confirm" = "Удалить эту запись? Это нельзя отменить.";
+"recordings.cancel" = "Отмена";
+"recordings.copy" = "Скопировать";
+"recordings.noText" = "(нет текста)";
+"recordings.typed" = "Напечатанный текст";
+"recordings.retranscription" = "%@ · %@ · %@ (%.1f с)";
+"recordings.retranscribe.title" = "Распознать заново";
+"recordings.retranscribe.model" = "Модель";
+"recordings.retranscribe.mode" = "Режим";
+"recordings.retranscribe.run" = "Распознать заново";
+"recordings.retranscribe.running" = "Распознаётся моделью %@…";
+"recordings.retranscribe.busy" = "Сейчас заново распознаётся другая запись.";
+"recordings.retranscribe.failed" = "Не удалось распознать заново: %@";
+"recordings.mode.offline" = "Целиком";
+"recordings.mode.stream" = "Потоково";
+"recordings.mode.offline.note" = "Вся запись с полным контекстом, как в «Расшифровать файл».";
+"recordings.mode.stream.note" = "Запись снова идёт потоком с её настройками; исправление фраз повторяется, если было включено.";
+"recordings.phrases" = "Фразы (%ld)";
+"recordings.phrase.header" = "№%ld  %.1f–%.1f с  %@";
+"recordings.phrase.stream" = "поток: %@";
+"recordings.phrase.offline" = "целиком: %@";
+"recordings.fix.pending" = "ждёт перепроверки";
+"recordings.fix.applied" = "исправлена";
+"recordings.fix.skipped" = "не исправлена";
+"recordings.fix.notChecked" = "не перепроверялась";
+"recordings.fix.failed" = "перепроверка не удалась";
+
+/* Озвучка (GigaEdge TTS) */
+"menu.readAloud" = "Озвучить текст…";
+"window.readAloud" = "Озвучка";
+"model.gigaedge-tts.description" = "Русская речь для «Озвучки»: женский и мужской голос. Модель — MIT; два её русских словаря («ё» и согласование числительных, из ai-sage/GigaEdge-Models) — CC BY-SA 4.0, скачиваются вместе с ней.";
+"model.speech.notInstalled" = "Модель речи: не скачана (%ld МБ вместе со словарями).";
+"settings.models.delete.blocked.speaking" = "Ею сейчас озвучивается текст: сначала остановите.";
+"speech.drop" = "Перетащите текст или документ (txt, md, docx, rtf, odt) или введите либо вставьте текст ниже";
+"speech.document" = "Из %@";
+"speech.open" = "Открыть…";
+"speech.placeholder" = "Текст для озвучки (на русском)";
+"speech.speak" = "Озвучить";
+"speech.stop" = "Остановить";
+"speech.pause" = "Пауза";
+"speech.resume" = "Продолжить";
+"speech.voice" = "Голос";
+"speech.voice.female" = "Женский";
+"speech.voice.male" = "Мужской";
+"speech.voice.note" = "Два встроенных голоса GigaEdge TTS; выбор действует со следующей озвучки.";
+"speech.saveM4A" = "Сохранить M4A…";
+"speech.saveWAV" = "Сохранить WAV…";
+"speech.defaultName" = "Озвучка";
+"speech.idle" = "GigaEdge TTS на этом Mac (Metal): по предложению, первое звучит, пока синтезируются остальные.";
+"speech.loading" = "Загружается модель речи…";
+"speech.playing" = "Предложение %ld из %ld";
+"speech.paused" = "Пауза на предложении %ld из %ld";
+"speech.waiting" = "Синтезируется предложение %ld из %ld…";
+"speech.synthesized" = "синтезировано %ld из %ld";
+"speech.stopped" = "Остановлено. Уже синтезированное можно сохранить, пока окно открыто.";
+"speech.stats" = "Синтез: %.1f с на %.1f с речи (RTF %.3f)";
+"speech.saving" = "Сохраняется…";
+"speech.saved" = "Сохранено: %@";
+"speech.saveFailed" = "Не удалось сохранить: %@";
+"speech.error.nothing" = "Читать нечего: в тексте нет слов.";
+"speech.error.modelMissing" = "Модель речи не скачана.";
+"speech.error.engine" = "Синтез речи не удался: %@";
+"speech.error.audio" = "Воспроизведение не удалось: %@";
+"speech.open.notUTF8" = "%@ — не текст в UTF-8.";
+"speech.open.failed" = "Не удалось открыть %@: %@";
+"speech.finished.one" = "Готово: %ld предложение.";
+"speech.finished.few" = "Готово: %ld предложения.";
+"speech.finished.many" = "Готово: %ld предложений.";
+"speech.skipped.one" = "Пропущено %ld предложение, которое модель не приняла: %@";
+"speech.skipped.few" = "Пропущено %ld предложения, которые модель не приняла: %@";
+"speech.skipped.many" = "Пропущено %ld предложений, которые модель не приняла: %@";
+"speech.open.unsupported" = "%@: такой тип файла не поддерживается. Откройте .txt, .text, .md, .markdown, .docx, .rtf или .odt.";
+"settings.models.delete.files.one" = "Её %ld файл (%ld МБ) будет удалён с этого Mac; его можно скачать снова.";
+"settings.models.delete.files.few" = "Её %ld файла (%ld МБ: модель и словари) будут удалены с этого Mac; их можно скачать снова.";
+"settings.models.delete.files.many" = "Её %ld файлов (%ld МБ: модель и словари) будут удалены с этого Mac; их можно скачать снова.";
+"settings.models.delete.parts" = "Всё скачанное (модель, словари, недокачанные файлы) будет удалено; новая загрузка начнётся с начала.";
+"download.busy" = "эту модель уже скачивает другая программа (Live Dictate или live-dictate say --download)";
+
+/* Другая копия программы при запуске */
+"launch.other.title" = "Уже запущена другая копия Live Dictate";
+"launch.other.message" = "Она запущена из %@. Завершить её и запустить эту?";
+"launch.other.quit" = "Завершить её и продолжить";
+"launch.other.cancel" = "Отмена";
+"launch.other.stuck.title" = "Другая копия не завершилась";
+"launch.other.stuck.message" = "Live Dictate из %@ всё ещё работает. Завершите её через значок в строке меню и запустите эту копию снова.";
+"speech.open.folder" = "%@ — это папка: перетащите или откройте файл.";
+"speech.markdown" = "Markdown";
+"speech.markdown.help" = "Читать текст как Markdown: заголовки, списки и таблицы озвучиваются как таковые, блоки кода пропускаются, ссылки читаются по тексту. Включается для файлов .md. В поле остаётся исходный текст.";
+
+/* Где работает диктовка */
+"settings.backend" = "Диктовка работает на";
+"settings.backend.cpu" = "Процессоре (рекомендуется)";
+"settings.backend.metal" = "Видеокарте (Metal)";
+"settings.backend.note" = "Процессор: живой текст быстрее. Видеокарта: разгружает процессор. Исправления фраз, расшифровка файлов и озвучка в любом случае идут на видеокарте.";
+
+/* Без стрима */
+"settings.chunk.whole" = "Без стрима";
+"settings.chunk.whole.note" = "Без стрима — фраза распознаётся целиком, когда вы заканчиваете диктовку (отпускаете клавишу или нажимаете её снова). Нет живого ввода, зато нет мусора от шума и лучше пунктуация в длинных фразах. Выбирайте этот режим, если не смотрите на экран.";
+"status.recognizing" = "Распознаётся…";
+"error.notTyped" = "Не напечатано (на переднем плане другая программа): %@";
+"error.utteranceTooLong" = "Диктовка без стрима остановлена на %ld минутах — это её наибольшая длина. Текст печатается.";

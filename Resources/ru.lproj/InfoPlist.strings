@@ -1,0 +1,2 @@
+/* Localized Info.plist values (build.sh copies this into Contents/Resources/ru.lproj). */
+"NSMicrophoneUsageDescription" = "Live Dictate распознаёт речь с микрофона прямо на этом Mac. Звук никуда не передаётся.";
