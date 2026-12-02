@@ -1,0 +1,117 @@
+# Builds Live Dictate on a GitHub-hosted Apple Silicon runner: audio.cpp as a static
+# xcframework (cached by the pin in scripts/build-audiocpp.sh and the runner's CPU), the
+# unit tests, and the .app bundle (ad-hoc signed). Every run keeps the zipped .app as a
+# workflow artifact; a tag v* also publishes it as a GitHub Release.
+name: build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 60
+    outputs:
+      cpu: ${{ steps.cpu.outputs.brand }}
+      name: ${{ steps.pkg.outputs.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          xcode-select -p
+          swift --version
+          cmake --version | head -1
+
+      # audio.cpp is built with the runner's native CPU flags, so the CPU is part of the
+      # cache key: a build from a newer chip is never reused on another one.
+      - name: CPU
+        id: cpu
+        run: |
+          sysctl -n machdep.cpu.brand_string
+          echo "brand=$(sysctl -n machdep.cpu.brand_string | tr -c 'A-Za-z0-9\n' '-')" >> "$GITHUB_OUTPUT"
+
+      # The pin (tag + SHA) lives in scripts/build-audiocpp.sh, so its hash names the build.
+      - name: Cache audio.cpp build
+        id: deps
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .build-deps/AudioCpp.xcframework
+            .build-deps/silero_vad
+          key: audiocpp-${{ runner.os }}-${{ runner.arch }}-${{ steps.cpu.outputs.brand }}-${{ hashFiles('scripts/build-audiocpp.sh') }}
+
+      - name: Build audio.cpp
+        if: steps.deps.outputs.cache-hit != 'true'
+        run: scripts/build-audiocpp.sh
+
+      - name: Unit tests
+        run: scripts/test.sh
+
+      - name: Build the app
+        env:
+          LIVE_DICTATE_INSTALL: '0'
+        run: ./build.sh
+
+      - name: Package
+        id: pkg
+        run: |
+          name="Live-Dictate-$(git rev-parse --short HEAD)"
+          [[ "$GITHUB_REF_TYPE" == tag ]] && name="Live-Dictate-$GITHUB_REF_NAME"
+          mkdir -p dist
+          ditto -c -k --keepParent "build/Live Dictate.app" "dist/$name.zip"
+          (cd dist && shasum -a 256 "$name.zip" > "$name.zip.sha256")
+          cat "dist/$name.zip.sha256"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.pkg.outputs.name }}
+          path: dist/
+          if-no-files-found: error
+
+  # Only this job gets a write token. A release is published only from an M1 build: its
+  # code then runs on every Apple Silicon Mac.
+  release:
+    if: github.ref_type == 'tag'
+    needs: macos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check the build CPU
+        env:
+          CPU: ${{ needs.macos.outputs.cpu }}
+        run: |
+          echo "built on: $CPU"
+          [[ "$CPU" == Apple-M1-* || "$CPU" == Apple-M1 ]] || { echo "not an M1 build: not publishing"; exit 1; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.macos.outputs.name }}
+          path: dist
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "Live Dictate $GITHUB_REF_NAME" --notes-file .github/release-notes.md
