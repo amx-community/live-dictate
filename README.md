@@ -15,8 +15,8 @@ through the [audio.cpp](https://github.com/amx-community/audio.cpp) C API, on th
 the GPU through Metal (file transcription, speakers, Read Aloud). The microphone is
 recorded at 16 kHz mono and pushed in 20 ms packets into a streaming session; each new piece of
 the transcript is typed as soon as it arrives. When you pause, the phrase you just said is
-recognised again offline with full context and corrected in place (see "Phrase fix"). Nothing
-leaves the Mac except the one-time model download. GigaAM-v4 recognises Russian and English;
+recognised again offline with full context and corrected in place (see "Phrase fix"). Audio and
+text never leave the Mac; the only network use is the one-time model download. GigaAM-v4 recognises Russian and English;
 Multilingual-v2 recognises 21 languages (see "Models"). The interface is in English or Russian.
 
 Why GigaAM: on the full FLEURS Russian test set (775 clips, measured 2 December 2026) GigaAM-v4 had the

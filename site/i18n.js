@@ -21,6 +21,8 @@
   }
 
   function initial() {
+    var early = document.documentElement.lang;  // set by the inline script in <head>
+    if (early === "en" || early === "ru") { return early; }
     var asked = new URLSearchParams(location.search).get("lang");
     if (asked === "en" || asked === "ru") { return asked; }
     var saved = stored();
@@ -37,6 +39,11 @@
     var buttons = document.querySelectorAll(".langs button");
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute("aria-pressed", String(buttons[i].getAttribute("data-lang") === lang));
+    }
+    // Attributes cannot hold both languages: aria-labels come from data-label-en / -ru.
+    var labelled = document.querySelectorAll("[data-label-" + lang + "]");
+    for (var j = 0; j < labelled.length; j++) {
+      labelled[j].setAttribute("aria-label", labelled[j].getAttribute("data-label-" + lang));
     }
   }
 

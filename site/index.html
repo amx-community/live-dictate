@@ -2,6 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  // The language before the first paint (i18n.js does the rest): ?lang=, else the remembered
+  // choice, else the browser's. Russian visitors never see the English text flash.
+  (function () {
+    var l = new URLSearchParams(location.search).get("lang");
+    if (l !== "en" && l !== "ru") { try { l = localStorage.getItem("lang"); } catch (e) { l = null; } }
+    if (l !== "en" && l !== "ru") {
+      l = /^ru\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "ru" : "en";
+    }
+    document.documentElement.lang = l;
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live Dictate — local dictation, transcription and speech for the Mac</title>
 <meta name="description" content="A macOS menu-bar app: streaming dictation, file transcription with speakers and Russian speech, all running on your Mac with GigaAM and audio.cpp.">
@@ -29,7 +41,7 @@
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="#top"><img src="favicon.png" width="28" height="28" alt=""> Live Dictate</a>
-    <nav aria-label="Sections" class="nav">
+    <nav aria-label="Sections" data-label-en="Sections" data-label-ru="Разделы" class="nav">
       <a href="#features"><span lang="en">Features</span><span lang="ru">Возможности</span></a>
       <a href="#why"><span lang="en">Why GigaAM</span><span lang="ru">Почему GigaAM</span></a>
       <a href="#speed"><span lang="en">Speed</span><span lang="ru">Скорость</span></a>
@@ -52,11 +64,11 @@
     </p>
     <p class="lead">
       <span lang="en">Press a hotkey, speak, and the text is typed into the frontmost app while you talk.
-        Recognition runs on your Mac with the GigaAM models through audio.cpp. Nothing leaves the Mac
-        except the one-time model download.</span>
+        Recognition runs on your Mac with the GigaAM models through audio.cpp. Audio and text never leave
+        the Mac; the only network use is the one-time model download.</span>
       <span lang="ru">Нажмите горячую клавишу и говорите — текст печатается в активное приложение прямо
-        по ходу речи. Распознавание работает на вашем Mac, на моделях GigaAM через audio.cpp. С компьютера
-        не уходит ничего, кроме однократной загрузки моделей.</span>
+        по ходу речи. Распознавание работает на вашем Mac, на моделях GigaAM через audio.cpp. Звук и текст
+        не покидают Mac; из интернета только один раз скачиваются модели.</span>
     </p>
     <div class="actions">
       <a class="button primary" href="https://github.com/amx-community/live-dictate/releases/latest">
@@ -69,10 +81,11 @@
       <span lang="ru">Mac на Apple Silicon, macOS 14 или новее. Бесплатно, открытый код (MIT).</span>
     </p>
     <p class="note gatekeeper">
-      <span lang="en">The build is not notarized: the first time, open it from System Settings › Privacy &amp;
-        Security › Open Anyway (see <a href="#install">Install</a>).</span>
-      <span lang="ru">Сборка не нотаризована: в первый раз откройте её через Системные настройки ›
-        Конфиденциальность и безопасность › «Все равно открыть» (см. <a href="#install">Установку</a>).</span>
+      <span lang="en">The app is not notarized, so macOS blocks the first launch: try to open it once, then
+        choose System Settings › Privacy &amp; Security › Open Anyway (see <a href="#install">Install</a>).</span>
+      <span lang="ru">Приложение не нотаризовано, поэтому macOS блокирует первый запуск: попробуйте открыть
+        его один раз, затем выберите Системные настройки › Конфиденциальность и безопасность › «Все равно
+        открыть» (см. «<a href="#install">Установка</a>»).</span>
     </p>
     <figure class="video">
       <video controls preload="metadata" poster="images/demo-poster.png" width="1280" height="720" playsinline>
@@ -169,9 +182,10 @@
       <article class="card">
         <h3><span lang="en">My Recordings</span><span lang="ru">Мои записи</span></h3>
         <p><span lang="en">Optionally keep each dictation's audio and what was typed (the last 100, on this Mac
-          only); play it back and re-transcribe it with another model or mode.</span>
+          only); play it back with ▶ Play and re-transcribe it with another model or mode.</span>
           <span lang="ru">При желании приложение хранит звук каждой диктовки и напечатанный текст (последние 100,
-          только на этом Mac); запись можно прослушать и распознать заново другой моделью или в другом режиме.</span></p>
+          только на этом Mac); запись можно прослушать кнопкой «▶ Слушать» и распознать заново другой моделью
+          или в другом режиме.</span></p>
         <div class="shots">
           <img lang="en" src="images/recordings-en.png" width="1000" height="508" loading="lazy" alt="My Recordings: a table of dictations and the selected one with its text and a re-transcription">
           <img lang="ru" src="images/recordings-ru.png" width="1000" height="508" loading="lazy" alt="Мои записи: таблица диктовок и выбранная запись с текстом и повторным распознаванием">
@@ -221,7 +235,7 @@
     <div class="table-scroll">
       <table class="speed">
         <caption class="visually-hidden"><span lang="en">Real-time factor by mode, model and backend</span>
-          <span lang="ru">Коэффициент реального времени по режиму, модели и вычислителю</span></caption>
+          <span lang="ru">Коэффициент реального времени по режиму, модели и тому, где идёт расчёт (процессор или видеокарта)</span></caption>
         <thead><tr>
           <th scope="col"><span lang="en">Mode</span><span lang="ru">Режим</span></th>
           <th scope="col">GigaAM-v4, CPU</th><th scope="col">GigaAM-v4, Metal</th>
@@ -249,7 +263,7 @@
         (на процессоре 0,13–0,15).</span></li>
       <li><span lang="en">Energy: streaming dictation costs a quarter of a watt on either backend (CPU +0.18 W,
         Metal +0.26 W); batch work is 4–13× cheaper on Metal, so that is where it runs.</span>
-        <span lang="ru">Энергия: потоковая диктовка расходует около четверти ватта на любом вычислителе (процессор
+        <span lang="ru">Энергия: потоковая диктовка расходует около четверти ватта и на процессоре, и на видеокарте (процессор
         +0,18 Вт, Metal +0,26 Вт); пакетная работа на Metal в 4–13 раз экономнее, поэтому она идёт там.</span></li>
     </ul>
   </div>
@@ -276,7 +290,7 @@
       <span lang="ru">Те же движки из Терминала, без окна приложения и разрешений: <code>say</code> говорит
       по-русски и понимает аргументы <code>say(1)</code> из macOS, а <code>asr</code> расшифровывает файл,
       при желании — с говорящими.</span></p>
-<pre class="terminal" tabindex="0" aria-label="Command-line examples"><code><span class="c"># alias live-dictate='"/Applications/Live Dictate.app/Contents/MacOS/live-dictate"'</span>
+<pre class="terminal" tabindex="0" aria-label="Command-line examples" data-label-en="Command-line examples" data-label-ru="Примеры команд"><code><span class="c"># alias live-dictate='"/Applications/Live Dictate.app/Contents/MacOS/live-dictate"'</span>
 <span class="p">$</span> live-dictate say Привет, это проверка.
 <span class="p">$</span> echo Привет | live-dictate say
 <span class="p">$</span> live-dictate say -v male -o out.m4a -f book.docx
@@ -300,11 +314,15 @@
         latest release</a> (a zip), unzip it and move <b>Live Dictate.app</b> into Applications.</span>
         <span lang="ru"><a href="https://github.com/amx-community/live-dictate/releases/latest">Скачайте
         последний выпуск</a> (zip-архив), распакуйте его и перенесите <b>Live Dictate.app</b> в «Программы».</span></li>
-      <li><span lang="en">The build is not notarized, so macOS stops the first launch. Open it anyway in
-        System Settings › Privacy &amp; Security › <b>Open Anyway</b>, or run:</span>
-        <span lang="ru">Сборка не нотаризована, поэтому macOS не даст открыть её с первого раза. Разрешите
-        запуск в Системных настройках › Конфиденциальность и безопасность › <b>Все равно открыть</b>
-        или выполните:</span>
+      <li><span lang="en">Check the download against the <code>.sha256</code> file next to it: in the folder
+        with both files, <code>shasum -a 256 -c</code> followed by the <code>.sha256</code> file's name.</span>
+        <span lang="ru">Сверьте загрузку с файлом <code>.sha256</code>, который лежит рядом с ней: в папке с обоими
+        файлами выполните <code>shasum -a 256 -c</code> и имя файла <code>.sha256</code>.</span></li>
+      <li><span lang="en">The app is signed ad-hoc and not notarized, so macOS blocks the first launch: try to
+        open it once, then choose System Settings › Privacy &amp; Security › <b>Open Anyway</b>. Or run:</span>
+        <span lang="ru">Приложение подписано ad-hoc и не нотаризовано, поэтому macOS блокирует первый запуск:
+        попробуйте открыть его один раз, затем выберите Системные настройки › Конфиденциальность и безопасность ›
+        <b>Все равно открыть</b>. Или выполните:</span>
 <pre class="terminal" tabindex="0"><code>xattr -dr com.apple.quarantine "/Applications/Live Dictate.app"</code></pre></li>
       <li><span lang="en">The Permissions window asks for the <b>Microphone</b> and <b>Accessibility</b> (for the
         global hotkey and for typing text into other apps) and downloads one model: GigaAM-v4, 271 MB.</span>
@@ -312,13 +330,19 @@
         горячей клавиши и ввода текста в другие приложения) и скачает одну модель — GigaAM-v4, 271 МБ.</span></li>
       <li><span lang="en">The first launch or two take about 18 s: Metal compiles its shaders once, and later
         launches take under a second.</span>
-        <span lang="ru">Первый запуск-два длятся около 18 секунд: Metal один раз компилирует шейдеры, дальше
-        приложение запускается меньше чем за секунду.</span></li>
+        <span lang="ru">Первые один–два запуска занимают около 18 секунд: Metal один раз компилирует шейдеры,
+        дальше приложение запускается меньше чем за секунду.</span></li>
+      <li><span lang="en">After each update macOS asks for the Microphone and Accessibility again (a new version
+        has a new signature). If dictation stops typing, remove Live Dictate from System Settings › Privacy &amp;
+        Security › Accessibility and add it again.</span>
+        <span lang="ru">После каждого обновления macOS снова спрашивает доступ к микрофону и Универсальный
+        доступ (у новой версии новая подпись). Если диктовка перестала печатать текст, удалите Live Dictate из
+        Системных настроек › Конфиденциальность и безопасность › Универсальный доступ и добавьте снова.</span></li>
     </ol>
-    <p><span lang="en">Building from source needs only the Command Line Tools (no Xcode): see
-      <a href="https://github.com/amx-community/live-dictate#build">Build</a> in the README.</span>
-      <span lang="ru">Для сборки из исходников хватит Command Line Tools, Xcode не нужен — см. раздел
-      <a href="https://github.com/amx-community/live-dictate#build">Build</a> в README.</span></p>
+    <p><span lang="en">To build it yourself: no Xcode needed — the Command Line Tools with Swift 6.2, cmake and
+      git; see <a href="https://github.com/amx-community/live-dictate#build">Build</a> in the README.</span>
+      <span lang="ru">Чтобы собрать самостоятельно, Xcode не нужен: хватит Command Line Tools со Swift 6.2,
+      cmake и git — см. раздел <a href="https://github.com/amx-community/live-dictate#build">Build</a> в README.</span></p>
   </div>
 </section>
 
@@ -350,6 +374,9 @@
               unchanged from the original repository</span>
               <span lang="ru">MIT, Sber; два русских словаря — CC BY-SA 4.0, скачиваются без изменений
               из исходного репозитория</span></td></tr>
+          <tr><th scope="row"><a href="https://github.com/snakers4/silero-vad">Silero VAD</a>
+            <span lang="en">(end-of-phrase pauses)</span><span lang="ru">(паузы между фразами)</span></th>
+            <td><span lang="en">in the app</span><span lang="ru">в приложении</span></td><td>MIT</td></tr>
           <tr><th scope="row"><a href="https://github.com/amx-community/audio.cpp">audio.cpp</a>
             <span lang="en">(the engine)</span><span lang="ru">(движок)</span></th>
             <td>—</td><td>Apache-2.0</td></tr>
@@ -358,9 +385,10 @@
         </tbody>
       </table>
     </div>
-    <p class="caveat"><span lang="en">The models are downloaded by the app on first use; none of them is stored
-      in the repository.</span>
-      <span lang="ru">Модели скачивает само приложение при первом использовании; в репозитории их нет.</span></p>
+    <p class="caveat"><span lang="en">Silero VAD ships inside the app. The other models are downloaded by the app on
+      first use and are not stored in the repository.</span>
+      <span lang="ru">Silero VAD входит в само приложение. Остальные модели приложение скачивает при первом
+      использовании; в репозитории их нет.</span></p>
   </div>
 </section>
 </main>
