@@ -677,8 +677,12 @@ recordings (last 100)** on (it is **off** by default), each dictation is kept on
   never the text) and never affects dictation.
 
 **My Recordings…** (menu) lists them in a table, newest first: date and time, length, model, app
-(the last part of the bundle id) and the first words. Right-click or the buttons above the text:
-**Save Audio…** (copies the WAV), **Show in Finder**, **Delete** (confirmed). On the right: the
+(its name in the interface language; the last part of the bundle id when the app is not on this
+Mac) and the first words. The buttons above the text: **▶ Play** / **■ Stop** (the WAV on the
+default output, one recording at a time; it stops when another recording is selected, the
+recording is deleted, a re-transcription or a dictation starts — the microphone must not hear it —
+or the window closes), **Save Audio…** (copies the WAV), **Show in Finder** and **Delete**
+(confirmed); the last three are also on right-click. On the right: the
 typed text and every re-transcription (model, mode, date), each with a **Copy** button, and the
 phrases with their stream and offline text and fix status. **Re-transcribe** takes a model
 (either catalog model; one that is not downloaded is disabled, with the hint to download it in
@@ -1003,7 +1007,7 @@ you.`
   download/cancel/resume, "Use", Delete… and its confirmation, deleting the model in use), the model
   switch in Settings (and a switch requested during a dictation), the Russian interface, the hotkey modes, text appearing in other apps (including Cyrillic and
   emoji), phrase corrections landing correctly in real apps (Delete presses, the race with the next
-  phrase, the guards), the Settings and file windows, the My Recordings window (Save Audio, Show
+  phrase, the guards), the Settings and file windows, the My Recordings window (Play/Stop, Save Audio, Show
   in Finder, re-transcription and its Cancel, the layout in both languages), and switching audio
   devices mid-dictation. The recordings' files, retention, permissions, JSON and WAV, the keeper,
   and recording a dictation then replaying it on the real model are tested (`RecordingTests`).

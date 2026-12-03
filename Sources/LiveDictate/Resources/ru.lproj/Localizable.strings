@@ -192,6 +192,8 @@
 "recordings.fixOn" = "исправление фраз вкл.";
 "recordings.fixOff" = "исправление фраз выкл.";
 "recordings.truncated" = "От этой диктовки сохранены только первые 30 минут.";
+"recordings.play" = "▶ Слушать";
+"recordings.stop" = "■ Стоп";
 "recordings.saveAudio" = "Сохранить звук…";
 "recordings.showInFinder" = "Показать в Finder";
 "recordings.delete" = "Удалить";

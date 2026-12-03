@@ -647,3 +647,36 @@ import Testing
         #expect(AppName.cleaned(".app") == nil)
     }
 }
+
+/// My Recordings' Play/Stop.
+@Suite struct RecordingPlaybackTests {
+    @Test func playToggles() {
+        var p = RecordingPlayback()
+        #expect(p.handle(.toggle("a")) == .play("a") && p.playing == "a")
+        #expect(p.handle(.toggle("a")) == .stop && p.playing == nil)
+        #expect(p.handle(.toggle("a")) == .play("a"))
+        #expect(p.handle(.toggle("b")) == .play("b") && p.playing == "b", "one at a time: b replaces a")
+        #expect(p.handle(.finished("a")) == .none && p.playing == "b", "a late end of a changes nothing")
+        #expect(p.handle(.finished("b")) == .none && p.playing == nil)
+    }
+
+    @Test func otherActionsStopIt() {
+        for event: RecordingPlayback.Event in [.selected("b"), .selected(nil), .deleted("a"), .deletedAll,
+                                                .windowClosed, .retranscribing("b"), .dictationStarted] {
+            var p = RecordingPlayback()
+            _ = p.handle(.toggle("a"))
+            #expect(p.handle(event) == .stop, "\(event)")
+            #expect(p.playing == nil)
+        }
+    }
+
+    @Test func unrelatedEventsLeaveItPlaying() {
+        var p = RecordingPlayback()
+        _ = p.handle(.toggle("a"))
+        #expect(p.handle(.selected("a")) == .none, "reselecting the same one")
+        #expect(p.handle(.deleted("b")) == .none)
+        #expect(p.playing == "a")
+        var idle = RecordingPlayback()
+        #expect(idle.handle(.dictationStarted) == .none && idle.handle(.windowClosed) == .none)
+    }
+}

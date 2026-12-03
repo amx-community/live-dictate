@@ -195,6 +195,8 @@
 "recordings.fixOn" = "phrase fix on";
 "recordings.fixOff" = "phrase fix off";
 "recordings.truncated" = "Only the first 30 minutes of this dictation were kept.";
+"recordings.play" = "▶ Play";
+"recordings.stop" = "■ Stop";
 "recordings.saveAudio" = "Save Audio…";
 "recordings.showInFinder" = "Show in Finder";
 "recordings.delete" = "Delete";

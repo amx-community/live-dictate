@@ -1,3 +1,4 @@
+import AVFoundation
 import AppKit
 import LiveDictateCore
 import SwiftUI
@@ -29,7 +30,11 @@ final class RecordingLibrary: ObservableObject {
     }
 
     @Published private(set) var records: [RecordingRecord] = []
-    @Published var selection: String?
+    @Published var selection: String? {
+        didSet { if selection != oldValue { playback(.selected(selection)) } }
+    }
+    /// The recording playing now (Play/Stop in the detail pane).
+    @Published private(set) var playingID: String?
     @Published private(set) var job: Job?
     @Published private(set) var failure: Failure?
 
@@ -38,6 +43,9 @@ final class RecordingLibrary: ObservableObject {
     private let vadPath: String?
     private let queue = DispatchQueue(label: "io.github.amx-community.live-dictate.retranscribe", qos: .utility)
     private var cancelFlag: CancelFlag?
+    private var state = RecordingPlayback()
+    private var player: AVAudioPlayer?
+    private let playerEnd = PlayerEnd()
 
     init(store: RecordingStore, controller: DictationController, vadPath: String?) {
         self.store = store
@@ -56,7 +64,10 @@ final class RecordingLibrary: ObservableObject {
         reload()
     }
 
-    func windowClosed() { isWindowOpen = false }
+    func windowClosed() {
+        isWindowOpen = false
+        playback(.windowClosed)
+    }
 
     /// The store changed (called on main).
     func storeChanged() {
@@ -75,10 +86,53 @@ final class RecordingLibrary: ObservableObject {
     }
 
     func delete(_ id: String) {
+        playback(.deleted(id))
         store.delete(id) { error in if let error { log("recording \(id) not deleted: \(error)") } }
     }
 
-    func deleteAll() { store.deleteAll() }
+    func deleteAll() {
+        playback(.deletedAll)
+        store.deleteAll()
+    }
+
+    // MARK: playback
+
+    /// Play / Stop of a recording's WAV on the default output, one at a time.
+    func togglePlay(_ id: String) { playback(.toggle(id)) }
+
+    /// Dictation is starting: the microphone must not hear a recording.
+    func stopForDictation() { playback(.dictationStarted) }
+
+    private func playback(_ event: RecordingPlayback.Event) {
+        switch state.handle(event) {
+        case .none: break
+        case .stop: stopPlayer()
+        case .play(let id):
+            stopPlayer()
+            do {
+                let p = try AVAudioPlayer(contentsOf: store.audioURL(id))
+                playerEnd.onEnd = { [weak self] in
+                    guard let self, self.state.playing == id else { return }  // stopped or replaced meanwhile
+                    self.player = nil
+                    self.playback(.finished(id))
+                }
+                p.delegate = playerEnd
+                guard p.play() else { throw CocoaError(.fileReadCorruptFile) }
+                player = p
+            } catch {
+                log("recording \(id): not played: \(error)")
+                NSSound.beep()
+                _ = state.handle(.finished(id))
+            }
+        }
+        playingID = state.playing
+    }
+
+    private func stopPlayer() {
+        player?.stop()
+        player = nil
+    }
+
 
     func showInFinder(_ id: String) {
         NSWorkspace.shared.activateFileViewerSelecting([store.audioURL(id)])
@@ -104,6 +158,7 @@ final class RecordingLibrary: ObservableObject {
 
     func retranscribe(_ id: String, model spec: ModelSpec, mode: Retranscription.Mode) {
         guard job == nil else { return }
+        playback(.retranscribing(id))
         let flag = CancelFlag()
         cancelFlag = flag
         let job = Job(id: id, model: spec, mode: mode, progress: mode == .stream ? 0 : nil)
@@ -390,6 +445,17 @@ struct RecordingsView: View {
     }
 }
 
+/// AVAudioPlayer's end (or decode error), back on main.
+private final class PlayerEnd: NSObject, AVAudioPlayerDelegate {
+    var onEnd: () -> Void = {}
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        DispatchQueue.main.async { self.onEnd() }
+    }
+    func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
+        DispatchQueue.main.async { self.onEnd() }
+    }
+}
+
 /// Bundle id → the installed app's name in the interface language ("Mail" /
 /// «Почта»), looked up once per id and language (main thread: the table asks per
 /// row and redraw). Not installed: AppName.fallback.
@@ -483,21 +549,25 @@ private struct RecordingDetail: View {
 
     /// Save / Show in Finder / Delete: one row when it fits, else stacked.
     private var actions: some View {
+        let playing = library.playingID == record.id
+        let play = Button(L10n.tr(playing ? "recordings.stop" : "recordings.play")) { library.togglePlay(record.id) }
         let save = Button(L10n.tr("recordings.saveAudio")) { library.saveAudio(record.id) }
         let finder = Button(L10n.tr("recordings.showInFinder")) { library.showInFinder(record.id) }
         let delete = Button(L10n.tr("recordings.delete"), role: .destructive) { requestDelete(record.id) }
         return ViewThatFits(in: .horizontal) {
             HStack {
+                play.fixedSize()
                 save.fixedSize()
                 finder.fixedSize()
                 Spacer(minLength: 12)
                 delete.fixedSize()
             }
             VStack(alignment: .leading, spacing: 6) {
-                HStack { save.fixedSize(); finder.fixedSize() }
+                HStack { play.fixedSize(); save.fixedSize(); finder.fixedSize() }
                 delete.fixedSize()
             }
             VStack(alignment: .leading, spacing: 6) {
+                play
                 save
                 finder
                 delete

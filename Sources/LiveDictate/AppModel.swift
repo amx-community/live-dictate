@@ -499,6 +499,7 @@ final class AppModel: ObservableObject {
             return
         }
         if !accessibility { fail(.accessibilityNotGranted) }
+        library.stopForDictation()  // a recording playing would be heard by the microphone
         controller.start(leadingSpaceEnabled: settings.spaceBetweenDictations)
     }
 
