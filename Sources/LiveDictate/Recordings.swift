@@ -98,7 +98,12 @@ final class RecordingLibrary: ObservableObject {
     // MARK: playback
 
     /// Play / Stop of a recording's WAV on the default output, one at a time.
-    func togglePlay(_ id: String) { playback(.toggle(id)) }
+    func togglePlay(_ id: String) {
+        playback(.toggle(id, dictating: controller.isRecording || controller.isRecognizing))
+    }
+
+    /// The app quits: silent during the wait for the engines.
+    func stopForQuit() { playback(.quit) }
 
     /// Dictation is starting: the microphone must not hear a recording.
     func stopForDictation() { playback(.dictationStarted) }
@@ -106,13 +111,16 @@ final class RecordingLibrary: ObservableObject {
     private func playback(_ event: RecordingPlayback.Event) {
         switch state.handle(event) {
         case .none: break
+        case .refuse: NSSound.beep()
         case .stop: stopPlayer()
         case .play(let id):
             stopPlayer()
             do {
                 let p = try AVAudioPlayer(contentsOf: store.audioURL(id))
-                playerEnd.onEnd = { [weak self] in
-                    guard let self, self.state.playing == id else { return }  // stopped or replaced meanwhile
+                // The end of the player playing now only: one stopped or replaced meanwhile
+                // may still deliver its end (the hop to main) after the next one started.
+                playerEnd.onEnd = { [weak self] finished in
+                    guard let self, self.player === finished else { return }
                     self.player = nil
                     self.playback(.finished(id))
                 }
@@ -445,14 +453,15 @@ struct RecordingsView: View {
     }
 }
 
-/// AVAudioPlayer's end (or decode error), back on main.
+/// AVAudioPlayer's end (or decode error), back on main, with the player that
+/// ended: the receiver compares it with the one playing now.
 private final class PlayerEnd: NSObject, AVAudioPlayerDelegate {
-    var onEnd: () -> Void = {}
+    var onEnd: (AVAudioPlayer) -> Void = { _ in }
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        DispatchQueue.main.async { self.onEnd() }
+        DispatchQueue.main.async { self.onEnd(player) }
     }
     func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
-        DispatchQueue.main.async { self.onEnd() }
+        DispatchQueue.main.async { self.onEnd(player) }
     }
 }
 

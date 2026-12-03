@@ -584,6 +584,7 @@ final class AppModel: ObservableObject {
         AudioCppHandles.shared.close()
         controller.shutdown()
         library.cancelJob()
+        library.stopForQuit()
         readAloud.appWillTerminate()
         readAloud.releaseSynthesizer()
         let deadline = Date().addingTimeInterval(timeout)

@@ -652,27 +652,36 @@ import Testing
 @Suite struct RecordingPlaybackTests {
     @Test func playToggles() {
         var p = RecordingPlayback()
-        #expect(p.handle(.toggle("a")) == .play("a") && p.playing == "a")
-        #expect(p.handle(.toggle("a")) == .stop && p.playing == nil)
-        #expect(p.handle(.toggle("a")) == .play("a"))
-        #expect(p.handle(.toggle("b")) == .play("b") && p.playing == "b", "one at a time: b replaces a")
+        #expect(p.handle(.toggle("a", dictating: false)) == .play("a") && p.playing == "a")
+        #expect(p.handle(.toggle("a", dictating: false)) == .stop && p.playing == nil)
+        #expect(p.handle(.toggle("a", dictating: false)) == .play("a"))
+        #expect(p.handle(.toggle("b", dictating: false)) == .play("b") && p.playing == "b", "one at a time: b replaces a")
         #expect(p.handle(.finished("a")) == .none && p.playing == "b", "a late end of a changes nothing")
         #expect(p.handle(.finished("b")) == .none && p.playing == nil)
     }
 
     @Test func otherActionsStopIt() {
         for event: RecordingPlayback.Event in [.selected("b"), .selected(nil), .deleted("a"), .deletedAll,
-                                                .windowClosed, .retranscribing("b"), .dictationStarted] {
+                                                .windowClosed, .quit, .retranscribing("b"), .dictationStarted] {
             var p = RecordingPlayback()
-            _ = p.handle(.toggle("a"))
+            _ = p.handle(.toggle("a", dictating: false))
             #expect(p.handle(event) == .stop, "\(event)")
             #expect(p.playing == nil)
         }
     }
 
+    /// Review: Play during a dictation would be typed into the target app by the microphone.
+    @Test func playIsRefusedWhileDictating() {
+        var p = RecordingPlayback()
+        #expect(p.handle(.toggle("a", dictating: true)) == .refuse && p.playing == nil)
+        _ = p.handle(.toggle("a", dictating: false))
+        #expect(p.handle(.toggle("b", dictating: true)) == .refuse && p.playing == "a", "nothing replaced")
+        #expect(p.handle(.toggle("a", dictating: true)) == .stop && p.playing == nil, "Stop always works")
+    }
+
     @Test func unrelatedEventsLeaveItPlaying() {
         var p = RecordingPlayback()
-        _ = p.handle(.toggle("a"))
+        _ = p.handle(.toggle("a", dictating: false))
         #expect(p.handle(.selected("a")) == .none, "reselecting the same one")
         #expect(p.handle(.deleted("b")) == .none)
         #expect(p.playing == "a")
