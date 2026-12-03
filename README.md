@@ -1,8 +1,10 @@
 # Live Dictate
 
-<a href="docs/media/live-dictate-demo.mp4"><img src="docs/images/demo-poster.png" width="640" alt="Live Dictate demo video, 1:21"></a>
+https://github.com/user-attachments/assets/1aade0ed-eec4-4aac-ad82-fdb6e631efbb
 
 A 1:21 tour of the features ([video](docs/media/live-dictate-demo.mp4), [English subtitles](docs/media/live-dictate-demo-en.srt)). The Russian voice was synthesized by Live Dictate itself (Read Aloud, GigaEdge TTS); the screens are the ones shown under [Features](#features).
+
+**Website:** [amx-community.github.io/live-dictate](https://amx-community.github.io/live-dictate/) (English and Russian).
 
 A macOS menu-bar app for **streaming dictation that runs entirely on your Mac**. Press a global
 hotkey (F12 by default), speak, and the text is typed into the frontmost app while you talk.

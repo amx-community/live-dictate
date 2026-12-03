@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Dictate — local dictation, transcription and speech for the Mac</title>
+<meta name="description" content="A macOS menu-bar app: streaming dictation, file transcription with speakers and Russian speech, all running on your Mac with GigaAM and audio.cpp.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Live Dictate">
+<meta property="og:title" content="Live Dictate — local dictation, transcription and speech for the Mac">
+<meta property="og:description" content="Streaming dictation, file transcription with speakers and Russian speech, all on your Mac.">
+<meta property="og:url" content="https://amx-community.github.io/live-dictate/">
+<meta property="og:image" content="https://amx-community.github.io/live-dictate/images/demo-poster.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Live Dictate — local dictation, transcription and speech for the Mac">
+<meta name="twitter:description" content="Streaming dictation, file transcription with speakers and Russian speech, all on your Mac.">
+<meta name="twitter:image" content="https://amx-community.github.io/live-dictate/images/demo-poster.png">
+<script src="i18n.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ru">К содержанию</span></a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#top"><img src="favicon.png" width="28" height="28" alt=""> Live Dictate</a>
+    <nav aria-label="Sections" class="nav">
+      <a href="#features"><span lang="en">Features</span><span lang="ru">Возможности</span></a>
+      <a href="#why"><span lang="en">Why GigaAM</span><span lang="ru">Почему GigaAM</span></a>
+      <a href="#speed"><span lang="en">Speed</span><span lang="ru">Скорость</span></a>
+      <a href="#install"><span lang="en">Install</span><span lang="ru">Установка</span></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language / Язык">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="title">
+  <div class="wrap">
+    <h1 id="title">Live Dictate</h1>
+    <p class="tagline">
+      <span lang="en">Local dictation, transcription and speech for the Mac</span>
+      <span lang="ru">Локальная диктовка, расшифровка и озвучка для Mac</span>
+    </p>
+    <p class="lead">
+      <span lang="en">Press a hotkey, speak, and the text is typed into the frontmost app while you talk.
+        Recognition runs on your Mac with the GigaAM models through audio.cpp. Nothing leaves the Mac
+        except the one-time model download.</span>
+      <span lang="ru">Нажмите горячую клавишу и говорите — текст печатается в активное приложение прямо
+        по ходу речи. Распознавание работает на вашем Mac, на моделях GigaAM через audio.cpp. С компьютера
+        не уходит ничего, кроме однократной загрузки моделей.</span>
+    </p>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/amx-community/live-dictate/releases/latest">
+        <span lang="en">Download</span><span lang="ru">Скачать</span></a>
+      <a class="button" href="https://github.com/amx-community/live-dictate">
+        <span lang="en">Source on GitHub</span><span lang="ru">Исходный код на GitHub</span></a>
+    </div>
+    <p class="note">
+      <span lang="en">Apple Silicon Mac, macOS 14 or later. Free and open source (MIT).</span>
+      <span lang="ru">Mac на Apple Silicon, macOS 14 или новее. Бесплатно, открытый код (MIT).</span>
+    </p>
+    <p class="note gatekeeper">
+      <span lang="en">The build is not notarized: the first time, open it from System Settings › Privacy &amp;
+        Security › Open Anyway (see <a href="#install">Install</a>).</span>
+      <span lang="ru">Сборка не нотаризована: в первый раз откройте её через Системные настройки ›
+        Конфиденциальность и безопасность › «Всё равно открыть» (см. <a href="#install">Установку</a>).</span>
+    </p>
+    <figure class="video">
+      <video controls preload="metadata" poster="images/demo-poster.png" width="1280" height="720" playsinline>
+        <source src="media/live-dictate-demo.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="en" label="English" src="media/live-dictate-demo-en.vtt">
+        <a href="media/live-dictate-demo.mp4">Live Dictate demo video (MP4)</a>
+      </video>
+      <figcaption>
+        <span lang="en">A 1:21 tour of the features. The Russian voice was synthesized by Live Dictate itself
+          (Read Aloud, GigaEdge TTS); English subtitles are in the player.</span>
+        <span lang="ru">Обзор возможностей за 1:21. Голос синтезирован самим Live Dictate (озвучка,
+          GigaEdge TTS); английские субтитры включаются в плеере.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <h2 id="features-title"><span lang="en">Features</span><span lang="ru">Возможности</span></h2>
+    <p class="section-lead">
+      <span lang="en">Screenshots of the app's own windows, with invented content.</span>
+      <span lang="ru">Снимки окон самого приложения; содержимое придумано для примера.</span>
+    </p>
+    <div class="cards">
+      <article class="card">
+        <h3><span lang="en">Menu-bar app</span><span lang="ru">Приложение в строке меню</span></h3>
+        <p><span lang="en">The status, the model and the hotkey at a glance; the icon turns red while the
+          microphone records.</span>
+          <span lang="ru">Состояние, модель и горячая клавиша — всё на виду; пока идёт запись с микрофона,
+          значок становится красным.</span></p>
+        <div class="shots two">
+          <img lang="en" src="images/menu-idle-en.png" width="296" height="335" loading="lazy" alt="The menu while idle: Ready, the model, the hotkey, Start Dictation and the windows">
+          <img lang="en" src="images/menu-recording-en.png" width="296" height="313" loading="lazy" alt="The menu while recording, with the red microphone icon and Stop Dictation">
+          <img lang="ru" src="images/menu-idle-ru.png" width="296" height="335" loading="lazy" alt="Меню в ожидании: готово, модель, клавиша, «Начать диктовку» и окна">
+          <img lang="ru" src="images/menu-recording-ru.png" width="296" height="313" loading="lazy" alt="Меню во время записи: красный значок микрофона и «Остановить диктовку»">
+        </div>
+      </article>
+      <article class="card">
+        <h3><span lang="en">Live dictation</span><span lang="ru">Живая диктовка</span></h3>
+        <p><span lang="en">Model, CPU or GPU, how far live typing lags behind speech (or <b>No streaming</b>: the
+          whole phrase is recognized when you finish), the end-of-phrase pause, output style and hotwords.
+          When you pause, the phrase is recognized again with full context and corrected in place.</span>
+          <span lang="ru">Модель, процессор или видеокарта, на сколько живой ввод отстаёт от речи (или режим
+          <b>«Без стрима»</b>: фраза распознаётся целиком, когда вы закончите), пауза конца фразы, оформление
+          текста и подсказки. На паузе фраза распознаётся заново с полным контекстом и исправляется на месте.</span></p>
+        <div class="shots">
+          <img lang="en" src="images/settings-recognition-en.png" width="540" height="620" loading="lazy" alt="Settings, Recognition: model, CPU or GPU, live typing with No streaming selected, pause, output, hotwords">
+          <img lang="ru" src="images/settings-recognition-ru.png" width="540" height="652" loading="lazy" alt="Настройки, «Распознавание»: модель, процессор или видеокарта, живой ввод с выбранным «Без стрима», пауза, вывод, подсказки">
+        </div>
+      </article>
+      <article class="card">
+        <h3><span lang="en">Models</span><span lang="ru">Модели</span></h3>
+        <p><span lang="en">Download, use and delete each model; sizes and licenses are shown, and every download
+          is checked by size and SHA-256.</span>
+          <span lang="ru">Каждую модель можно скачать, выбрать и удалить; видны размеры и лицензии, каждая
+          загрузка проверяется по размеру и SHA-256.</span></p>
+        <div class="shots">
+          <img lang="en" src="images/settings-models-en.png" width="540" height="545" loading="lazy" alt="Settings, Models: GigaAM-v4, GigaAM Multilingual-v2 downloading, Nemotron 3 Diarization, GigaEdge TTS">
+          <img lang="ru" src="images/settings-models-ru.png" width="540" height="560" loading="lazy" alt="Настройки, «Модели»: GigaAM-v4, загрузка GigaAM Multilingual-v2, Nemotron 3 Diarization, GigaEdge TTS">
+        </div>
+      </article>
+      <article class="card">
+        <h3><span lang="en">First launch</span><span lang="ru">Первый запуск</span></h3>
+        <p><span lang="en">Microphone, Accessibility and one model: everything dictation needs, on one screen.</span>
+          <span lang="ru">Микрофон, Универсальный доступ и одна модель — всё, что нужно для диктовки, на одном экране.</span></p>
+        <div class="shots">
+          <img lang="en" src="images/permissions-en.png" width="560" height="508" loading="lazy" alt="The Permissions window: microphone allowed, Accessibility needed, the model downloading">
+          <img lang="ru" src="images/permissions-ru.png" width="560" height="539" loading="lazy" alt="Окно разрешений: микрофон разрешён, нужен Универсальный доступ, модель скачивается">
+        </div>
+      </article>
+      <article class="card">
+        <h3><span lang="en">Transcribe a File</span><span lang="ru">Расшифровка файла</span></h3>
+        <p><span lang="en">Any audio file to text, with full context; with <b>Speakers</b> on, it also says who
+          said what.</span>
+          <span lang="ru">Любой аудиофайл в текст, с полным контекстом; с включёнными <b>«Говорящими»</b>
+          видно ещё и кто что сказал.</span></p>
+        <div class="shots">
+          <img lang="en" src="images/transcribe-file-en.png" width="760" height="468" loading="lazy" alt="Transcribe a File: a short interview as replicas of speakers A and B with timestamps">
+          <img lang="ru" src="images/transcribe-file-ru.png" width="760" height="468" loading="lazy" alt="Расшифровка файла: короткое интервью репликами говорящих A и B с отметками времени">
+        </div>
+      </article>
+      <article class="card">
+        <h3><span lang="en">Read Aloud</span><span lang="ru">Озвучка</span></h3>
+        <p><span lang="en">Russian speech from text or a document (Word, RTF, OpenOffice, plain text, Markdown read
+          as structure with code skipped), in a female or a male voice, saved as M4A or WAV.</span>
+          <span lang="ru">Русская речь из текста или документа (Word, RTF, OpenOffice, обычный текст, Markdown —
+          со структурой и без кода), женским или мужским голосом, с сохранением в M4A или WAV.</span></p>
+        <div class="shots">
+          <img lang="en" src="images/read-aloud-en.png" width="840" height="628" loading="lazy" alt="Read Aloud: a Markdown note loaded, Markdown on, the male voice, sentence 3 of 14 playing">
+          <img lang="ru" src="images/read-aloud-ru.png" width="840" height="628" loading="lazy" alt="Озвучка: открыта заметка в Markdown, Markdown включён, мужской голос, звучит предложение 3 из 14">
+        </div>
+      </article>
+      <article class="card">
+        <h3><span lang="en">My Recordings</span><span lang="ru">Мои записи</span></h3>
+        <p><span lang="en">Optionally keep each dictation's audio and what was typed (the last 100, on this Mac
+          only); play it back and re-transcribe it with another model or mode.</span>
+          <span lang="ru">При желании приложение хранит звук каждой диктовки и напечатанный текст (последние 100,
+          только на этом Mac); запись можно прослушать и распознать заново другой моделью или в другом режиме.</span></p>
+        <div class="shots">
+          <img lang="en" src="images/recordings-en.png" width="1000" height="508" loading="lazy" alt="My Recordings: a table of dictations and the selected one with its text and a re-transcription">
+          <img lang="ru" src="images/recordings-ru.png" width="1000" height="508" loading="lazy" alt="Мои записи: таблица диктовок и выбранная запись с текстом и повторным распознаванием">
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="why" aria-labelledby="why-title">
+  <div class="wrap narrow">
+    <h2 id="why-title"><span lang="en">Why GigaAM</span><span lang="ru">Почему GigaAM</span></h2>
+    <p><span lang="en">On the full FLEURS Russian test set (775 clips, measured 2 December 2026) GigaAM-v4 had the
+      lowest WER of the open models we tested — 4.36 % vs 4.76 % TheWhisper large-v3-turbo, 5.44 %
+      whisper-large-v3-turbo, 6.33 % Qwen3-ASR-1.7B — and is several times faster than all of them.</span>
+      <span lang="ru">На полном русском тестовом наборе FLEURS (775 записей, замер 2 декабря 2026 года) у GigaAM-v4
+      была самая низкая доля ошибок в словах (WER) среди проверенных нами открытых моделей — 4,36 % против 4,76 %
+      у TheWhisper large-v3-turbo, 5,44 % у whisper-large-v3-turbo и 6,33 % у Qwen3-ASR-1.7B, — и она в несколько
+      раз быстрее каждой из них.</span></p>
+    <div class="table-scroll">
+      <table>
+        <caption><span lang="en">FLEURS Russian, word error rate (lower is better)</span>
+          <span lang="ru">FLEURS, русский язык: доля ошибок в словах (чем меньше, тем лучше)</span></caption>
+        <thead><tr><th scope="col"><span lang="en">Model</span><span lang="ru">Модель</span></th><th scope="col">WER</th></tr></thead>
+        <tbody>
+          <tr><td><b>GigaAM-v4</b></td><td><b>4.36 %</b></td></tr>
+          <tr><td>TheWhisper large-v3-turbo</td><td>4.76 %</td></tr>
+          <tr><td>whisper-large-v3-turbo</td><td>5.44 %</td></tr>
+          <tr><td>Qwen3-ASR-1.7B</td><td>6.33 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caveat"><span lang="en">Not measured: Parakeet TDT v3, T-one, Canary, the full whisper-large-v3.</span>
+      <span lang="ru">Не измерялись: Parakeet TDT v3, T-one, Canary и полная whisper-large-v3.</span></p>
+  </div>
+</section>
+
+<section id="speed" aria-labelledby="speed-title">
+  <div class="wrap narrow">
+    <h2 id="speed-title"><span lang="en">Speed</span><span lang="ru">Скорость</span></h2>
+    <p><span lang="en">Speed on the oldest Apple Silicon Mac: a <b>MacBook Air M1 (2020, fanless, 16 GB)</b>,
+      on AC power with Low Power Mode off, q8_0, warm. Real-time factor, lower is faster (0.05 = one minute of
+      speech in three seconds). Newer M-series chips are faster.</span>
+      <span lang="ru">Замер на самом старом Mac на Apple Silicon: <b>MacBook Air M1 (2020, без вентилятора,
+      16 ГБ)</b>, от сети, режим энергосбережения выключен, q8_0, после прогрева. Коэффициент реального времени:
+      чем меньше, тем быстрее (0,05 — минута речи за три секунды). Более новые чипы серии M быстрее.</span></p>
+    <div class="table-scroll">
+      <table class="speed">
+        <caption class="visually-hidden"><span lang="en">Real-time factor by mode, model and backend</span>
+          <span lang="ru">Коэффициент реального времени по режиму, модели и вычислителю</span></caption>
+        <thead><tr>
+          <th scope="col"><span lang="en">Mode</span><span lang="ru">Режим</span></th>
+          <th scope="col">GigaAM-v4, CPU</th><th scope="col">GigaAM-v4, Metal</th>
+          <th scope="col">Multilingual-v2, CPU</th><th scope="col">Multilingual-v2, Metal</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="en">streaming, 160 ms chunk</span><span lang="ru">поток, шаг 160 мс</span></th><td><b>0.062</b></td><td>0.113</td><td>0.19</td><td>0.22</td></tr>
+          <tr><th scope="row"><span lang="en">streaming, 320 ms chunk</span><span lang="ru">поток, шаг 320 мс</span></th><td>0.045</td><td>0.084</td><td>0.14</td><td>0.16</td></tr>
+          <tr><th scope="row"><span lang="en">streaming, 640 ms chunk</span><span lang="ru">поток, шаг 640 мс</span></th><td>0.039</td><td>0.068</td><td>0.13</td><td>0.12</td></tr>
+          <tr><th scope="row"><span lang="en">offline, 10 min of a podcast (Transcribe a File)</span><span lang="ru">целиком, 10 минут подкаста (расшифровка файла)</span></th><td>0.034</td><td>0.066</td><td>0.104</td><td><b>0.086</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="facts">
+      <li><span lang="en">Paced like a live microphone (160 ms), the text trails speech by 21 ms (p50) with
+        GigaAM-v4 on the CPU, 30 ms on Metal, 46 ms with Multilingual-v2 on Metal.</span>
+        <span lang="ru">В темпе живого микрофона (160 мс) текст отстаёт от речи на 21 мс (медиана) с GigaAM-v4
+        на процессоре, на 30 мс на Metal и на 46 мс с Multilingual-v2 на Metal.</span></li>
+      <li><span lang="en">Speakers (Nemotron 3 Diarization) on Metal: an hour of audio in 40 s (RTF 0.011; CPU 0.036).</span>
+        <span lang="ru">Говорящие (Nemotron 3 Diarization) на Metal: час записи за 40 секунд (коэффициент 0,011;
+        на процессоре 0,036).</span></li>
+      <li><span lang="en">Read Aloud (GigaEdge TTS) on Metal: RTF 0.10, an hour of speech in about 6 minutes
+        (CPU 0.13–0.15).</span>
+        <span lang="ru">Озвучка (GigaEdge TTS) на Metal: коэффициент 0,10, час речи примерно за 6 минут
+        (на процессоре 0,13–0,15).</span></li>
+      <li><span lang="en">Energy: streaming dictation costs a quarter of a watt on either backend (CPU +0.18 W,
+        Metal +0.26 W); batch work is 4–13× cheaper on Metal, so that is where it runs.</span>
+        <span lang="ru">Энергия: потоковая диктовка расходует около четверти ватта на любом вычислителе (процессор
+        +0,18 Вт, Metal +0,26 Вт); пакетная работа на Metal в 4–13 раз экономнее, поэтому она идёт там.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap narrow">
+    <h2 id="privacy-title"><span lang="en">Privacy</span><span lang="ru">Приватность</span></h2>
+    <p><span lang="en">Everything runs on the Mac: the microphone, the recognition, the text and the kept
+      recordings stay on it. The only thing that goes over the network is the one-time download of each model,
+      from Hugging Face, at a pinned revision, checked by size and SHA-256 before it is used.</span>
+      <span lang="ru">Всё работает на самом Mac: звук с микрофона, распознавание, текст и сохранённые записи
+      остаются на нём. По сети идёт только однократная загрузка каждой модели — с Hugging Face, закреплённой
+      версии, с проверкой размера и SHA-256 перед использованием.</span></p>
+  </div>
+</section>
+
+<section id="cli" aria-labelledby="cli-title">
+  <div class="wrap narrow">
+    <h2 id="cli-title"><span lang="en">Command line</span><span lang="ru">Командная строка</span></h2>
+    <p><span lang="en">The same engines from Terminal, without the app's window or permissions: <code>say</code>
+      speaks Russian with the arguments of macOS <code>say(1)</code>, and <code>asr</code> transcribes a file,
+      with speakers if you ask.</span>
+      <span lang="ru">Те же движки из Терминала, без окна приложения и разрешений: <code>say</code> говорит
+      по-русски и понимает аргументы <code>say(1)</code> из macOS, а <code>asr</code> расшифровывает файл,
+      при желании — с говорящими.</span></p>
+<pre class="terminal" tabindex="0" aria-label="Command-line examples"><code><span class="c"># alias live-dictate='"/Applications/Live Dictate.app/Contents/MacOS/live-dictate"'</span>
+<span class="p">$</span> live-dictate say Привет, это проверка.
+<span class="p">$</span> echo Привет | live-dictate say
+<span class="p">$</span> live-dictate say -v male -o out.m4a -f book.docx
+<span class="p">$</span> live-dictate asr meeting.m4a --speakers -o meeting.txt
+<span class="p">$</span> live-dictate asr lecture.mp3 --model multilingual --language es --progress</code></pre>
+    <figure class="shots">
+      <img lang="en" src="images/cli-en.png" width="902" height="339" loading="lazy" alt="A terminal: say saving a Markdown note to M4A with progress, and asr printing an interview as speaker replicas">
+      <img lang="ru" src="images/cli-ru.png" width="902" height="339" loading="lazy" alt="Терминал: say сохраняет заметку из Markdown в M4A с ходом работы, asr выводит интервью репликами говорящих">
+      <figcaption><span lang="en">Illustrative output.</span><span lang="ru">Пример вывода.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="install" aria-labelledby="install-title">
+  <div class="wrap narrow">
+    <h2 id="install-title"><span lang="en">Install</span><span lang="ru">Установка</span></h2>
+    <ol class="steps">
+      <li><span lang="en">You need an Apple Silicon Mac with macOS 14 or later.</span>
+        <span lang="ru">Нужен Mac на Apple Silicon с macOS 14 или новее.</span></li>
+      <li><span lang="en"><a href="https://github.com/amx-community/live-dictate/releases/latest">Download the
+        latest release</a> (a zip), unzip it and move <b>Live Dictate.app</b> into Applications.</span>
+        <span lang="ru"><a href="https://github.com/amx-community/live-dictate/releases/latest">Скачайте
+        последний выпуск</a> (zip-архив), распакуйте его и перенесите <b>Live Dictate.app</b> в «Программы».</span></li>
+      <li><span lang="en">The build is not notarized, so macOS stops the first launch. Open it anyway in
+        System Settings › Privacy &amp; Security › <b>Open Anyway</b>, or run:</span>
+        <span lang="ru">Сборка не нотаризована, поэтому macOS не даст открыть её с первого раза. Разрешите
+        запуск в Системных настройках › Конфиденциальность и безопасность › <b>Всё равно открыть</b>
+        или выполните:</span>
+<pre class="terminal" tabindex="0"><code>xattr -dr com.apple.quarantine "/Applications/Live Dictate.app"</code></pre></li>
+      <li><span lang="en">The Permissions window asks for the <b>Microphone</b> and <b>Accessibility</b> (for the
+        global hotkey and for typing text into other apps) and downloads one model: GigaAM-v4, 271 MB.</span>
+        <span lang="ru">Окно разрешений попросит доступ к <b>микрофону</b> и <b>Универсальный доступ</b> (для
+        горячей клавиши и ввода текста в другие приложения) и скачает одну модель — GigaAM-v4, 271 МБ.</span></li>
+      <li><span lang="en">The first launch or two take about 18 s: Metal compiles its shaders once, and later
+        launches take under a second.</span>
+        <span lang="ru">Первый запуск-два длятся около 18 секунд: Metal один раз компилирует шейдеры, дальше
+        приложение запускается меньше чем за секунду.</span></li>
+    </ol>
+    <p><span lang="en">Building from source needs only the Command Line Tools (no Xcode): see
+      <a href="https://github.com/amx-community/live-dictate#build">Build</a> in the README.</span>
+      <span lang="ru">Для сборки из исходников хватит Command Line Tools, Xcode не нужен — см. раздел
+      <a href="https://github.com/amx-community/live-dictate#build">Build</a> в README.</span></p>
+  </div>
+</section>
+
+<section id="licenses" aria-labelledby="licenses-title">
+  <div class="wrap narrow">
+    <h2 id="licenses-title"><span lang="en">Models and licenses</span><span lang="ru">Модели и лицензии</span></h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th scope="col"><span lang="en">What</span><span lang="ru">Что</span></th>
+          <th scope="col"><span lang="en">Size</span><span lang="ru">Размер</span></th>
+          <th scope="col"><span lang="en">License</span><span lang="ru">Лицензия</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://huggingface.co/ai-sage/GigaAM-v4">GigaAM-v4</a>
+            <span lang="en">(Russian, English)</span><span lang="ru">(русский, английский)</span></th>
+            <td><span lang="en">271 MB</span><span lang="ru">271 МБ</span></td><td>MIT, Sber</td></tr>
+          <tr><th scope="row"><a href="https://huggingface.co/ai-sage/GigaAM-Multilingual-v2">GigaAM Multilingual-v2</a>
+            <span lang="en">(21 languages)</span><span lang="ru">(21 язык)</span></th>
+            <td><span lang="en">868 MB</span><span lang="ru">868 МБ</span></td><td>MIT, Sber</td></tr>
+          <tr><th scope="row"><a href="https://huggingface.co/nvidia/Nemotron-3-Diarization">Nemotron 3 Diarization</a>
+            <span lang="en">(Speakers)</span><span lang="ru">(говорящие)</span></th>
+            <td><span lang="en">107 MB</span><span lang="ru">107 МБ</span></td>
+            <td><a href="https://openmdw.ai/license/1-1/">OpenMDW-1.1</a>, NVIDIA</td></tr>
+          <tr><th scope="row"><a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a>
+            <span lang="en">(Read Aloud)</span><span lang="ru">(озвучка)</span></th>
+            <td><span lang="en">212 MB</span><span lang="ru">212 МБ</span></td>
+            <td><span lang="en">MIT, Sber; its two Russian dictionaries are CC BY-SA 4.0 and are downloaded
+              unchanged from the original repository</span>
+              <span lang="ru">MIT, Sber; два русских словаря — CC BY-SA 4.0, скачиваются без изменений
+              из исходного репозитория</span></td></tr>
+          <tr><th scope="row"><a href="https://github.com/amx-community/audio.cpp">audio.cpp</a>
+            <span lang="en">(the engine)</span><span lang="ru">(движок)</span></th>
+            <td>—</td><td>Apache-2.0</td></tr>
+          <tr><th scope="row"><span lang="en">Live Dictate itself</span><span lang="ru">Сам Live Dictate</span></th>
+            <td>—</td><td>MIT</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caveat"><span lang="en">The models are downloaded by the app on first use; none of them is stored
+      in the repository.</span>
+      <span lang="ru">Модели скачивает само приложение при первом использовании; в репозитории их нет.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <p><a href="https://github.com/amx-community/live-dictate">GitHub</a> ·
+      <span lang="en">Built on <a href="https://github.com/amx-community/audio.cpp">audio.cpp</a></span>
+      <span lang="ru">Работает на <a href="https://github.com/amx-community/audio.cpp">audio.cpp</a></span> ·
+      <span lang="en">MIT license</span><span lang="ru">Лицензия MIT</span></p>
+  </div>
+</footer>
+</body>
+</html>
