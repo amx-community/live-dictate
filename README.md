@@ -17,6 +17,11 @@ recognised again offline with full context and corrected in place (see "Phrase f
 leaves the Mac except the one-time model download. GigaAM-v4 recognises Russian and English;
 Multilingual-v2 recognises 21 languages (see "Models"). The interface is in English or Russian.
 
+Why GigaAM: on the full FLEURS Russian test set (775 clips, measured 2 December 2026) GigaAM-v4 had the
+lowest WER of the open models we tested — 4.36 % vs 4.76 % TheWhisper large-v3-turbo, 5.44 %
+whisper-large-v3-turbo, 6.33 % Qwen3-ASR-1.7B — and is several times faster than all of them. Not measured:
+Parakeet TDT v3, T-one, Canary, the full whisper-large-v3.
+
 Speed on the oldest Apple Silicon Mac: a **MacBook Air M1 (2020, fanless, 16 GB)**, on AC power with
 Low Power Mode off, q8_0, warm. Real-time factor, lower is faster (0.05 = one minute of speech in three
 seconds). Newer M-series chips are faster.

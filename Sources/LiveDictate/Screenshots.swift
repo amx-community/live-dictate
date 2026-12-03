@@ -9,7 +9,7 @@ import SwiftUI
 ///
 /// Nothing is shown on screen (no window is ordered in; the app takes no Dock
 /// icon or menu bar), no model is loaded, no permission asked. The settings live
-/// in their own defaults domain, removed at the end, so the owner's settings and
+/// in their own defaults domain, removed at the end, so the user's settings and
 /// hotwords never appear; the recordings are invented ones in a temporary folder.
 ///
 /// The menu-bar menu cannot be drawn offscreen (macOS draws an NSMenu only while
