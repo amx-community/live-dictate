@@ -9,25 +9,31 @@ hotkey (F12 by default), speak, and the text is typed into the frontmost app whi
 
 Under the hood: [GigaAM-v4](https://huggingface.co/ai-sage/GigaAM-v4) or
 [GigaAM Multilingual-v2](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2) (RNN-T, streaming)
-through the [audio.cpp](https://github.com/amx-community/audio.cpp) C API on **Metal**. The microphone is
+through the [audio.cpp](https://github.com/amx-community/audio.cpp) C API, on the CPU (dictation, by default) or
+the GPU through Metal (file transcription, speakers, Read Aloud). The microphone is
 recorded at 16 kHz mono and pushed in 20 ms packets into a streaming session; each new piece of
 the transcript is typed as soon as it arrives. When you pause, the phrase you just said is
 recognised again offline with full context and corrected in place (see "Phrase fix"). Nothing
 leaves the Mac except the one-time model download. GigaAM-v4 recognises Russian and English;
 Multilingual-v2 recognises 21 languages (see "Models"). The interface is in English or Russian.
 
-Speed on Apple M1, Metal, q8_0, warm (real-time factor, lower is faster), both models measured in
-one session:
+Speed on the oldest Apple Silicon Mac: a **MacBook Air M1 (2020, fanless, 16 GB)**, on AC power with
+Low Power Mode off, q8_0, warm. Real-time factor, lower is faster (0.05 = one minute of speech in three
+seconds). Newer M-series chips are faster.
 
-| Mode | GigaAM-v4 | Multilingual-v2 |
-|---|---|---|
-| streaming, 160 ms chunk | 0.135 | 0.30 |
-| streaming, 320 ms chunk | 0.10 | 0.22 |
-| streaming, 640 ms chunk | 0.08 | 0.17 |
-| offline (full context, "Transcribe a file…") | 0.05 | 0.09 |
+| Mode | GigaAM-v4, CPU | GigaAM-v4, Metal | Multilingual-v2, CPU | Multilingual-v2, Metal |
+|---|---|---|---|---|
+| streaming, 160 ms chunk | **0.062** | 0.113 | 0.19 | 0.22 |
+| streaming, 320 ms chunk | 0.045 | 0.084 | 0.14 | 0.16 |
+| streaming, 640 ms chunk | 0.039 | 0.068 | 0.13 | 0.12 |
+| offline, 10 min of a podcast ("Transcribe a File…") | 0.034 | 0.066 | 0.104 | **0.086** |
 
-Paced like a live microphone, the text trails speech by the chunk size plus about 30–45 ms with
-GigaAM-v4 (delta lag p50 46 ms with Multilingual-v2).
+- Paced like a live microphone (160 ms), the text trails speech by 21 ms (p50) with GigaAM-v4 on the CPU,
+  30 ms on Metal, 46 ms with Multilingual-v2 on Metal.
+- Speakers (Nemotron 3 Diarization) on Metal: an hour of audio in 40 s (RTF 0.011; CPU 0.036).
+- Read Aloud (GigaEdge TTS) on Metal: RTF 0.10, an hour of speech in about 6 minutes (CPU 0.13–0.15).
+- Energy: streaming dictation costs a quarter of a watt on either backend (CPU +0.18 W, Metal +0.26 W);
+  batch work is 4–13× cheaper on Metal, so that is where it runs. Details in "Dictation backend".
 
 ## Features
 
