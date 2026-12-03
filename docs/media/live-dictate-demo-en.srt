@@ -1,0 +1,36 @@
+1
+00:00:00,400 --> 00:00:10,712
+This is Live Dictate — dictation for the Mac that runs entirely on your computer. No internet, no cloud. By the way, this voice was synthesized by the app itself.
+
+2
+00:00:11,612 --> 00:00:25,519
+Hold a key and speak: the text is typed live into any app. Recognition runs on the Russian GigaAM model, and its multilingual version understands 21 languages. On a pause, the phrase is re-checked as a whole and quietly corrected.
+
+3
+00:00:26,419 --> 00:00:36,658
+If you are not looking at the screen, switch to No streaming: the phrase is recognized as a whole when you finish. No live typing, but no junk from noise and better punctuation.
+
+4
+00:00:37,558 --> 00:00:42,966
+Any recording — a meeting, a podcast or a voice message — can be transcribed with speaker labels.
+
+5
+00:00:43,866 --> 00:00:50,083
+Your last hundred dictations are kept on your disk. You can play them back and re-transcribe them with another model.
+
+6
+00:00:50,983 --> 00:01:00,424
+The app also reads aloud: Word, RTF, OpenOffice, plain text and Markdown documents, in a male or a female voice, and saves the audio to a file.
+
+7
+00:01:01,324 --> 00:01:08,055
+All of it works from the command line too: the say command is compatible with the Mac's own, and asr transcribes files.
+
+8
+00:01:08,955 --> 00:01:13,744
+Models are downloaded once and run on the Apple Silicon GPU or CPU.
+
+9
+00:01:14,644 --> 00:01:20,285
+Live Dictate is open source on GitHub, built on the audio.cpp engine. Give it a try.
+
