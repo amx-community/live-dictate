@@ -359,7 +359,7 @@ struct RecordingsView: View {
     }
 
     private var appColumn: Column {
-        TableColumn(L10n.tr("recordings.column.app")) { r in Text(Self.shortApp(r.targetBundleId)) }
+        TableColumn(L10n.tr("recordings.column.app")) { r in Text(Self.appName(r.targetBundleId)) }
             .width(min: 44, ideal: 70, max: 120)
     }
 
@@ -379,16 +379,45 @@ struct RecordingsView: View {
         m.displayName.replacingOccurrences(of: "GigaAM ", with: "")
     }
 
-    /// The last component of a bundle id ("com.apple.TextEdit" → "TextEdit").
-    static func shortApp(_ bundleId: String?) -> String {
-        guard let b = bundleId, !b.isEmpty else { return "—" }
-        return b.split(separator: ".").last.map(String.init) ?? b
-    }
+    /// The app's name as Finder shows it ("com.apple.mail" → "Mail"), or the last
+    /// component of the bundle id when the app is not on this Mac (AppName).
+    static func appName(_ bundleId: String?) -> String { AppNames.shared.name(bundleId) }
 
     static func firstWords(_ text: String, limit: Int = 60) -> String {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if t.isEmpty { return L10n.tr("recordings.noText") }
         return t.count > limit ? String(t.prefix(limit)) + "…" : t
+    }
+}
+
+/// Bundle id → the installed app's name in the interface language ("Mail" /
+/// «Почта»), looked up once per id and language (main thread: the table asks per
+/// row and redraw). Not installed: AppName.fallback.
+final class AppNames {
+    static let shared = AppNames()
+    private var cache: [String: String] = [:]
+
+    func name(_ bundleId: String?) -> String {
+        guard let id = bundleId, !id.isEmpty else { return AppName.fallback(bundleId: bundleId) }
+        let language = L10n.language
+        let key = language + "|" + id
+        if let hit = cache[key] { return hit }
+        let name = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id)
+            .flatMap { Self.localizedName(of: $0, language: language) } ?? AppName.fallback(bundleId: id)
+        cache[key] = name
+        return name
+    }
+
+    private static func localizedName(of app: URL, language: String) -> String? {
+        let resources = app.appendingPathComponent("Contents/Resources", isDirectory: true)
+        let loctable = (try? Data(contentsOf: resources.appendingPathComponent("InfoPlist.loctable")))
+            .flatMap { try? PropertyListSerialization.propertyList(from: $0, format: nil) as? [String: Any] }?
+            .compactMapValues { $0 as? [String: String] }
+        let strings = NSDictionary(contentsOf: resources.appendingPathComponent("\(language).lproj/InfoPlist.strings"))
+            as? [String: String]
+        let info = Bundle(url: app)?.infoDictionary?.compactMapValues { $0 as? String }
+        return AppName.pick(language: language, loctable: loctable, lprojStrings: strings, info: info,
+                            finder: FileManager.default.displayName(atPath: app.path))
     }
 }
 
@@ -432,7 +461,7 @@ private struct RecordingDetail: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(RecordingsView.date(record.createdAt)).font(.headline).wrapping()
             Text(L10n.tr("recordings.info", record.model.displayName, record.durationSeconds,
-                         RecordingsView.shortApp(record.targetBundleId)))
+                         RecordingsView.appName(record.targetBundleId)))
                 .font(.callout).foregroundStyle(.secondary).wrapping()
             Text(settingsLine).font(.caption).foregroundStyle(.secondary).textSelection(.enabled).wrapping()
             if record.audio.truncated {

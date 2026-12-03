@@ -609,3 +609,41 @@ import Testing
             == ["general", "recognition", "models", "speakers", "corrections", "recordings"])
     }
 }
+
+/// My Recordings' app column: the installed app's name, else this fallback.
+@Suite struct AppNameTests {
+    @Test func fallbackIsTheLastComponentOfTheBundleID() {
+        #expect(AppName.fallback(bundleId: "com.apple.TextEdit") == "TextEdit")
+        #expect(AppName.fallback(bundleId: "com.apple.mail") == "mail", "not installed: as the id spells it")
+        #expect(AppName.fallback(bundleId: "single") == "single")
+        #expect(AppName.fallback(bundleId: nil) == "—")
+        #expect(AppName.fallback(bundleId: "") == "—")
+    }
+
+    @Test func theNameFollowsTheInterfaceLanguage() {
+        // Mail's InfoPlist.loctable (abridged) on a Mac whose system language is Russian.
+        let mail: [String: [String: String]] = ["en": ["CFBundleName": "Mail"], "ru": ["CFBundleDisplayName": "Почта"]]
+        let info = ["CFBundleName": "Mail"]
+        #expect(AppName.pick(language: "en", loctable: mail, lprojStrings: nil, info: info, finder: "Почта") == "Mail")
+        #expect(AppName.pick(language: "ru", loctable: mail, lprojStrings: nil, info: info, finder: "Почта") == "Почта")
+        #expect(AppName.pick(language: "ru", loctable: ["ru_RU": ["CFBundleName": "Заметки"]], lprojStrings: nil,
+                             info: nil, finder: nil) == "Заметки", "a regional key")
+        // An older app: <language>.lproj/InfoPlist.strings; display name before bundle name.
+        #expect(AppName.pick(language: "ru", loctable: nil,
+                             lprojStrings: ["CFBundleName": "Ред", "CFBundleDisplayName": "Редактор"],
+                             info: info, finder: nil) == "Редактор")
+        // Not localized: Info.plist, then Finder's name (without ".app").
+        #expect(AppName.pick(language: "ru", loctable: mail.filter { $0.key == "en" }, lprojStrings: nil,
+                             info: ["CFBundleName": "Ghostty"], finder: nil) == "Ghostty")
+        #expect(AppName.pick(language: "en", loctable: nil, lprojStrings: nil, info: nil, finder: "Tool.app") == "Tool")
+        #expect(AppName.pick(language: "en", loctable: nil, lprojStrings: nil, info: [:], finder: nil) == nil)
+    }
+
+    @Test func displayNamesLoseTheirAppExtension() {
+        #expect(AppName.cleaned("Mail") == "Mail")
+        #expect(AppName.cleaned("Mail.app") == "Mail")
+        #expect(AppName.cleaned("Visual Studio Code.APP") == "Visual Studio Code")
+        #expect(AppName.cleaned("  ") == nil)
+        #expect(AppName.cleaned(".app") == nil)
+    }
+}
