@@ -11,6 +11,7 @@ on:
       - 'site/**'
       - 'docs/images/**'
       - 'docs/media/**'
+      - 'scripts/site.sh'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
